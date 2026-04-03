@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowUpRight, Mail, Linkedin, Dribbble, Github, ChevronDown } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { ArrowUpRight, Linkedin, Dribbble, Github, ChevronDown, X } from 'lucide-react';
 
 // Animation variants
 const fadeInUp = {
@@ -19,83 +19,301 @@ const staggerContainer = {
   }
 };
 
+// Skills data for floating chips
+const skills = [
+  { label: 'Data-driven Designer', x: '8%', y: '25%', delay: 0 },
+  { label: 'UI/UX', x: '78%', y: '18%', delay: 0.2 },
+  { label: 'Wireframing', x: '3%', y: '68%', delay: 0.4 },
+  { label: 'Prototyping', x: '82%', y: '62%', delay: 0.6 },
+  { label: 'User Research', x: '12%', y: '48%', delay: 0.8 },
+  { label: 'Claude Code', x: '72%', y: '42%', delay: 1 },
+];
+
 // Projects data
 const projects = [
   {
     id: 1,
     title: 'Mindful Finance',
     description: 'Redesigning the mobile banking experience to reduce financial anxiety and promote healthier spending habits.',
+    fullDescription: 'A comprehensive redesign of a mobile banking app focused on mental health and financial wellness. The project involved extensive user research with over 200 participants, identifying key pain points in traditional banking apps that contribute to financial anxiety. The solution includes calming visual design, spending insights presented in a non-judgmental way, and customizable notifications that respect users\' mental space.',
     tags: ['UX Research', 'Mobile Design', 'Fintech'],
-    year: '2024'
+    year: '2024',
+    role: 'Lead UX Designer',
+    duration: '6 months',
+    color: 'from-blue-500/20 to-purple-500/20'
   },
   {
     id: 2,
     title: 'Healthcare Connect',
     description: 'A patient-centered telehealth platform that simplifies remote consultations and medical record management.',
+    fullDescription: 'Designed an end-to-end telehealth experience that bridges the gap between patients and healthcare providers. Key features include seamless video consultations, integrated health records, prescription management, and accessibility-first design ensuring the platform works for users of all abilities. The platform saw a 40% increase in patient satisfaction scores.',
     tags: ['Healthcare', 'UX/UI', 'Accessibility'],
-    year: '2024'
+    year: '2024',
+    role: 'Senior Product Designer',
+    duration: '8 months',
+    color: 'from-emerald-500/20 to-teal-500/20'
   },
   {
     id: 3,
     title: 'Sustainable Marketplace',
     description: 'E-commerce platform connecting conscious consumers with eco-friendly brands and transparent supply chains.',
+    fullDescription: 'Created a marketplace that puts sustainability at the forefront of the shopping experience. Features include carbon footprint tracking for each purchase, supply chain transparency tools, and a community-driven review system focused on environmental impact. The platform helped reduce average customer carbon footprint by 23%.',
     tags: ['E-commerce', 'Sustainability', 'Product Design'],
-    year: '2023'
+    year: '2023',
+    role: 'Product Designer',
+    duration: '5 months',
+    color: 'from-green-500/20 to-lime-500/20'
   },
   {
     id: 4,
     title: 'Learning Pathways',
     description: 'Personalized education platform using adaptive learning to create custom curriculum for each student.',
+    fullDescription: 'Developed an AI-powered learning platform that adapts to each student\'s learning style, pace, and goals. The design focuses on motivation and engagement, with progress visualization, achievement systems, and collaborative learning spaces. Student completion rates improved by 65% compared to traditional online courses.',
     tags: ['EdTech', 'AI/ML', 'User Research'],
-    year: '2023'
+    year: '2023',
+    role: 'UX Designer & Researcher',
+    duration: '7 months',
+    color: 'from-orange-500/20 to-amber-500/20'
   }
 ];
 
-// Project Card Component
-function ProjectCard({ project, index }) {
-  const [isHovered, setIsHovered] = useState(false);
+// Floating Skill Chip Component
+function FloatingChip({ label, x, y, delay }) {
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  
+  useEffect(() => {
+    let animationId;
+    const animate = () => {
+      const time = Date.now() / 2000;
+      setOffset({
+        x: Math.sin(time + delay * 3) * 12,
+        y: Math.cos(time + delay * 3) * 8
+      });
+      animationId = requestAnimationFrame(animate);
+    };
+    
+    animationId = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(animationId);
+  }, [delay]);
 
   return (
     <motion.div
-      variants={fadeInUp}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className="group relative"
+      initial={{ opacity: 0, scale: 0.8 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.6, delay: delay + 0.5 }}
+      className="absolute hidden md:block"
+      style={{ 
+        left: x, 
+        top: y,
+        transform: `translate(${offset.x}px, ${offset.y}px)`
+      }}
     >
-      <div className="relative overflow-hidden rounded-2xl bg-card border border-border/50 p-8 transition-all duration-500 hover:border-border card-glow cursor-pointer">
-        <div className="flex justify-between items-start mb-6">
-          <span className="text-sm text-muted-foreground font-mono">{project.year}</span>
-          <motion.div
-            animate={{ rotate: isHovered ? 45 : 0, scale: isHovered ? 1.1 : 1 }}
-            transition={{ duration: 0.3 }}
-          >
-            <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-foreground transition-colors" />
-          </motion.div>
-        </div>
-        
-        <h3 className="text-2xl font-semibold mb-3 text-foreground group-hover:text-gradient transition-all duration-300">
-          {project.title}
-        </h3>
-        
-        <p className="text-muted-foreground leading-relaxed mb-6">
-          {project.description}
-        </p>
-        
-        <div className="flex flex-wrap gap-2">
-          {project.tags.map((tag, i) => (
-            <span
-              key={i}
-              className="px-3 py-1 text-xs font-medium rounded-full bg-secondary text-secondary-foreground border border-border/50"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        {/* Subtle gradient overlay on hover */}
-        <div className="absolute inset-0 bg-gradient-to-t from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl" />
+      <div className="px-4 py-2 rounded-full bg-secondary/80 backdrop-blur-sm border border-border/50 text-sm font-medium text-foreground/80 shadow-lg hover:bg-secondary hover:scale-105 transition-all cursor-default">
+        {label}
       </div>
     </motion.div>
+  );
+}
+
+// Project Modal Component
+function ProjectModal({ project, isOpen, onClose }) {
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isOpen]);
+
+  if (!project) return null;
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <>
+          {/* Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50"
+            onClick={onClose}
+          />
+          
+          {/* Modal */}
+          <motion.div
+            initial={{ opacity: 0, y: 50, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 50, scale: 0.95 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-4 md:inset-10 lg:inset-20 bg-card border border-border rounded-3xl z-50 overflow-hidden"
+          >
+            <div className="h-full overflow-y-auto">
+              {/* Header gradient */}
+              <div className={`h-40 md:h-56 bg-gradient-to-br ${project.color} relative`}>
+                <button
+                  onClick={onClose}
+                  className="absolute top-4 right-4 p-2 rounded-full bg-background/20 backdrop-blur-sm hover:bg-background/40 transition-colors"
+                >
+                  <X className="w-5 h-5 text-white" />
+                </button>
+              </div>
+
+              {/* Content */}
+              <div className="p-6 md:p-10 lg:p-16 -mt-10">
+                <div className="bg-card rounded-2xl p-6 md:p-10 border border-border/50">
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {project.tags.map((tag, i) => (
+                      <span
+                        key={i}
+                        className="px-3 py-1 text-xs font-medium rounded-full bg-secondary text-secondary-foreground border border-border/50"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">{project.title}</h2>
+                  
+                  <div className="flex flex-wrap gap-6 text-sm text-muted-foreground mb-8">
+                    <div>
+                      <span className="block text-foreground font-medium">Year</span>
+                      {project.year}
+                    </div>
+                    <div>
+                      <span className="block text-foreground font-medium">Role</span>
+                      {project.role}
+                    </div>
+                    <div>
+                      <span className="block text-foreground font-medium">Duration</span>
+                      {project.duration}
+                    </div>
+                  </div>
+
+                  <div className="prose prose-invert max-w-none">
+                    <p className="text-lg text-muted-foreground leading-relaxed">
+                      {project.fullDescription}
+                    </p>
+                  </div>
+
+                  <div className="mt-10 pt-8 border-t border-border/50">
+                    <a
+                      href="#"
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-foreground text-background font-medium hover:bg-foreground/90 transition-colors"
+                    >
+                      View Case Study
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>
+  );
+}
+
+// Stacking Project Card Component
+function StackingProjectCard({ project, index, totalProjects }) {
+  const [isHovered, setIsHovered] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const cardRef = useRef(null);
+  
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", "start start"]
+  });
+
+  const scale = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
+  const opacity = useTransform(scrollYProgress, [0, 0.5], [0.3, 1]);
+  
+  // Calculate the stack offset based on index
+  const stackOffset = (totalProjects - index - 1) * 8;
+
+  return (
+    <>
+      <motion.div
+        ref={cardRef}
+        style={{ 
+          scale, 
+          opacity,
+        }}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onClick={() => setIsModalOpen(true)}
+        className="sticky cursor-pointer mb-6"
+        initial={{ y: 50 }}
+        whileInView={{ y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: index * 0.1 }}
+      >
+        <div 
+          className="sticky"
+          style={{ 
+            top: `${120 + index * 20}px`,
+            zIndex: index + 1
+          }}
+        >
+          <motion.div 
+            className={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${project.color} p-[1px]`}
+            whileHover={{ scale: 1.01 }}
+            transition={{ duration: 0.3 }}
+          >
+            <div className="bg-card rounded-[23px] p-8 md:p-10">
+              <div className="flex justify-between items-start mb-6">
+                <span className="text-sm text-muted-foreground font-mono">{project.year}</span>
+                <motion.div
+                  animate={{ rotate: isHovered ? 45 : 0, scale: isHovered ? 1.2 : 1 }}
+                  transition={{ duration: 0.3 }}
+                  className="p-2 rounded-full bg-secondary"
+                >
+                  <ArrowUpRight className="w-5 h-5 text-foreground" />
+                </motion.div>
+              </div>
+              
+              <h3 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">
+                {project.title}
+              </h3>
+              
+              <p className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-2xl">
+                {project.description}
+              </p>
+              
+              <div className="flex flex-wrap gap-2">
+                {project.tags.map((tag, i) => (
+                  <span
+                    key={i}
+                    className="px-4 py-2 text-sm font-medium rounded-full bg-secondary/80 text-secondary-foreground border border-border/50"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              {/* Hover glow effect */}
+              <motion.div 
+                className="absolute inset-0 bg-gradient-to-t from-white/[0.03] to-transparent pointer-events-none rounded-[23px]"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: isHovered ? 1 : 0 }}
+                transition={{ duration: 0.3 }}
+              />
+            </div>
+          </motion.div>
+        </div>
+      </motion.div>
+
+      <ProjectModal 
+        project={project} 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)} 
+      />
+    </>
   );
 }
 
@@ -114,7 +332,7 @@ function Navigation() {
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, delay: 0.2 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-background/80 backdrop-blur-xl border-b border-border/50' : ''}`}
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${scrolled ? 'bg-background/80 backdrop-blur-xl border-b border-border/50' : ''}`}
     >
       <div className="max-w-6xl mx-auto px-6 py-5 flex justify-between items-center">
         <a href="#" className="text-lg font-semibold text-foreground">
@@ -130,17 +348,22 @@ function Navigation() {
   );
 }
 
-// Hero Section
+// Hero Section with Floating Chips
 function HeroSection() {
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 500], [0, 150]);
   const opacity = useTransform(scrollY, [0, 300], [1, 0]);
 
   return (
-    <section className="min-h-screen flex flex-col justify-center items-center relative px-6">
+    <section className="min-h-screen flex flex-col justify-center items-center relative px-6 overflow-hidden">
+      {/* Floating Skill Chips */}
+      {skills.map((skill, index) => (
+        <FloatingChip key={index} {...skill} />
+      ))}
+
       <motion.div
         style={{ y, opacity }}
-        className="max-w-4xl mx-auto text-center"
+        className="max-w-4xl mx-auto text-center relative z-10"
       >
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
@@ -172,6 +395,20 @@ function HeroSection() {
         >
           Creating intuitive products that connect people and technology through thoughtful, human-centered design.
         </motion.p>
+
+        {/* Mobile skills display */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.9 }}
+          className="flex flex-wrap justify-center gap-2 mt-8 md:hidden"
+        >
+          {skills.map((skill, i) => (
+            <span key={i} className="px-3 py-1.5 rounded-full bg-secondary/80 border border-border/50 text-xs font-medium text-foreground/80">
+              {skill.label}
+            </span>
+          ))}
+        </motion.div>
 
         <motion.div
           initial={{ opacity: 0 }}
@@ -232,7 +469,7 @@ function AboutSection() {
           variants={fadeInUp}
           className="text-3xl md:text-4xl font-semibold mb-8 leading-relaxed"
         >
-          I'm Sarah Chen, a UX designer passionate about creating products that feel natural and empowering.
+          I'm Sarah Chen, a data-driven UX designer passionate about creating products that feel natural and empowering.
         </motion.h2>
 
         <motion.div variants={fadeInUp} className="space-y-6 text-lg text-muted-foreground leading-relaxed">
@@ -249,9 +486,9 @@ function AboutSection() {
 
         <motion.div
           variants={fadeInUp}
-          className="mt-12 flex flex-wrap gap-6"
+          className="mt-12 flex flex-wrap gap-3"
         >
-          {['User Research', 'Product Strategy', 'Interaction Design', 'Design Systems', 'Prototyping'].map((skill, i) => (
+          {['User Research', 'Product Strategy', 'Interaction Design', 'Design Systems', 'Prototyping', 'Data Analysis'].map((skill, i) => (
             <span key={i} className="px-4 py-2 rounded-lg bg-secondary border border-border/50 text-sm font-medium text-foreground">
               {skill}
             </span>
@@ -262,40 +499,40 @@ function AboutSection() {
   );
 }
 
-// Work Section
+// Work Section with Stacking Cards
 function WorkSection() {
   return (
     <section id="work" className="py-32 px-6">
-      <motion.div
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true, margin: "-100px" }}
-        variants={staggerContainer}
-        className="max-w-6xl mx-auto"
-      >
+      <div className="max-w-4xl mx-auto">
         <motion.span
-          variants={fadeInUp}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           className="text-sm font-mono text-muted-foreground mb-6 block"
         >
           02 — Selected Work
         </motion.span>
 
         <motion.h2
-          variants={fadeInUp}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           className="text-3xl md:text-4xl font-semibold mb-16"
         >
           Projects that made an impact
         </motion.h2>
 
-        <motion.div
-          variants={staggerContainer}
-          className="grid md:grid-cols-2 gap-6"
-        >
+        <div className="relative">
           {projects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
+            <StackingProjectCard
+              key={project.id}
+              project={project}
+              index={index}
+              totalProjects={projects.length}
+            />
           ))}
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </section>
   );
 }
