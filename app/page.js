@@ -412,7 +412,7 @@ function HeroSection() {
           className="mb-6"
         >
           <span className="inline-block px-4 py-2 rounded-full text-sm font-medium bg-secondary border border-border/50 text-muted-foreground">
-            UX Designer • San Francisco
+            UX Designer • Bangalore
           </span>
         </motion.div>
 
@@ -513,12 +513,12 @@ function AboutSection() {
           variants={fadeInUp}
           className="text-3xl md:text-4xl font-semibold mb-8 leading-relaxed"
         >
-          I'm Sarah Chen, a data-driven UX designer passionate about creating products that feel natural and empowering.
+          I'm Diya Karmakar, a data-driven UX designer passionate about creating products that feel natural and empowering.
         </motion.h2>
 
         <motion.div variants={fadeInUp} className="space-y-6 text-lg text-muted-foreground leading-relaxed">
           <p>
-            With over 8 years of experience spanning fintech, healthcare, and consumer products, I've learned that the best design is often invisible — it removes friction and helps people accomplish their goals effortlessly.
+            With over 4+ years of experience spanning fintech, healthcare, and consumer products, I've learned that the best design is often invisible — it removes friction and helps people accomplish their goals effortlessly.
           </p>
           <p>
             I believe in research-driven design, collaborative processes, and the power of iteration. Every project starts with understanding the people we're designing for and ends with measurable impact.
@@ -615,10 +615,10 @@ function ContactSection() {
 
         <motion.div variants={fadeInUp} className="mb-16">
           <a
-            href="mailto:hello@sarahchen.design"
+            href="mailto:diyakarmakar668@gmail.com"
             className="inline-flex items-center gap-3 text-2xl md:text-3xl font-medium text-foreground hover:text-muted-foreground transition-colors group"
           >
-            hello@sarahchen.design
+            hello@diyakarmakar.design
             <ArrowUpRight className="w-6 h-6 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
           </a>
         </motion.div>
@@ -630,7 +630,8 @@ function ContactSection() {
           {[
             { icon: Linkedin, href: '#', label: 'LinkedIn' },
             { icon: Dribbble, href: '#', label: 'Dribbble' },
-            { icon: Github, href: '#', label: 'GitHub' }
+            { icon: Github, href: '#', label: 'GitHub' },
+             { icon: X, href: '#', label: 'X' }
           ].map(({ icon: Icon, href, label }) => (
             <a
               key={label}
@@ -653,7 +654,7 @@ function Footer() {
     <footer className="py-8 px-6 border-t border-border/50">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
         <p className="text-sm text-muted-foreground">
-          © 2025 Sarah Chen. Designed with intention.
+          © 2026 Diya Karmakar. Designed with intention.
         </p>
         <p className="text-sm text-muted-foreground">
           Currently available for new projects
