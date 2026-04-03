@@ -19,14 +19,14 @@ const staggerContainer = {
   }
 };
 
-// Skills data for floating chips
+// Skills data for floating chips with gradients
 const skills = [
-  { label: 'Data-driven Designer', x: '8%', y: '25%', delay: 0 },
-  { label: 'UI/UX', x: '78%', y: '18%', delay: 0.2 },
-  { label: 'Wireframing', x: '3%', y: '68%', delay: 0.4 },
-  { label: 'Prototyping', x: '82%', y: '62%', delay: 0.6 },
-  { label: 'User Research', x: '12%', y: '48%', delay: 0.8 },
-  { label: 'Claude Code', x: '72%', y: '42%', delay: 1 },
+  { label: 'Data-driven Designer', x: '3%', y: '20%', delay: 0, gradient: 'from-violet-500/30 to-purple-600/30', hoverGradient: 'from-violet-500/50 to-purple-600/50' },
+  { label: 'UI/UX', x: '85%', y: '12%', delay: 0.2, gradient: 'from-cyan-500/30 to-blue-600/30', hoverGradient: 'from-cyan-500/50 to-blue-600/50' },
+  { label: 'Wireframing', x: '2%', y: '75%', delay: 0.4, gradient: 'from-emerald-500/30 to-teal-600/30', hoverGradient: 'from-emerald-500/50 to-teal-600/50' },
+  { label: 'Prototyping', x: '88%', y: '70%', delay: 0.6, gradient: 'from-rose-500/30 to-pink-600/30', hoverGradient: 'from-rose-500/50 to-pink-600/50' },
+  { label: 'User Research', x: '5%', y: '48%', delay: 0.8, gradient: 'from-amber-500/30 to-orange-600/30', hoverGradient: 'from-amber-500/50 to-orange-600/50' },
+  { label: 'Claude Code', x: '82%', y: '42%', delay: 1, gradient: 'from-indigo-500/30 to-violet-600/30', hoverGradient: 'from-indigo-500/50 to-violet-600/50' },
 ];
 
 // Projects data
@@ -78,16 +78,17 @@ const projects = [
 ];
 
 // Floating Skill Chip Component
-function FloatingChip({ label, x, y, delay }) {
+function FloatingChip({ label, x, y, delay, gradient, hoverGradient }) {
   const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [isClicked, setIsClicked] = useState(false);
   
   useEffect(() => {
     let animationId;
     const animate = () => {
-      const time = Date.now() / 2000;
+      const time = Date.now() / 2500;
       setOffset({
-        x: Math.sin(time + delay * 3) * 12,
-        y: Math.cos(time + delay * 3) * 8
+        x: Math.sin(time + delay * 4) * 15,
+        y: Math.cos(time + delay * 4) * 10
       });
       animationId = requestAnimationFrame(animate);
     };
@@ -96,21 +97,60 @@ function FloatingChip({ label, x, y, delay }) {
     return () => cancelAnimationFrame(animationId);
   }, [delay]);
 
+  const handleClick = () => {
+    setIsClicked(true);
+    setTimeout(() => setIsClicked(false), 600);
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.6, delay: delay + 0.5 }}
-      className="absolute hidden md:block"
+      className="absolute hidden md:block z-20"
       style={{ 
         left: x, 
         top: y,
         transform: `translate(${offset.x}px, ${offset.y}px)`
       }}
     >
-      <div className="px-4 py-2 rounded-full bg-secondary/80 backdrop-blur-sm border border-border/50 text-sm font-medium text-foreground/80 shadow-lg hover:bg-secondary hover:scale-105 transition-all cursor-default">
-        {label}
-      </div>
+      <motion.div 
+        onClick={handleClick}
+        className={`relative px-5 py-2.5 rounded-full backdrop-blur-md border border-white/10 text-sm font-medium text-white/90 shadow-xl cursor-pointer overflow-hidden bg-gradient-to-r ${gradient}`}
+        whileHover={{ 
+          scale: 1.1,
+          boxShadow: '0 0 30px rgba(255,255,255,0.15)'
+        }}
+        whileTap={{ scale: 0.95 }}
+        animate={isClicked ? {
+          scale: [1, 1.2, 1],
+          rotate: [0, -5, 5, 0],
+        } : {}}
+        transition={{ duration: 0.3 }}
+      >
+        {/* Shine effect on hover */}
+        <motion.div 
+          className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full"
+          whileHover={{ translateX: '200%' }}
+          transition={{ duration: 0.6 }}
+        />
+        
+        {/* Ripple effect on click */}
+        <AnimatePresence>
+          {isClicked && (
+            <motion.div
+              initial={{ scale: 0, opacity: 0.5 }}
+              animate={{ scale: 4, opacity: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.6 }}
+              className="absolute inset-0 bg-white/30 rounded-full"
+              style={{ transformOrigin: 'center' }}
+            />
+          )}
+        </AnimatePresence>
+        
+        <span className="relative z-10">{label}</span>
+      </motion.div>
     </motion.div>
   );
 }
@@ -404,9 +444,13 @@ function HeroSection() {
           className="flex flex-wrap justify-center gap-2 mt-8 md:hidden"
         >
           {skills.map((skill, i) => (
-            <span key={i} className="px-3 py-1.5 rounded-full bg-secondary/80 border border-border/50 text-xs font-medium text-foreground/80">
+            <motion.span 
+              key={i} 
+              className={`px-4 py-2 rounded-full backdrop-blur-md border border-white/10 text-xs font-medium text-white/90 bg-gradient-to-r ${skill.gradient}`}
+              whileTap={{ scale: 0.95 }}
+            >
               {skill.label}
-            </span>
+            </motion.span>
           ))}
         </motion.div>
 
