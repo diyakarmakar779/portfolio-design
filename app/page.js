@@ -725,7 +725,7 @@ function Footer() {
         <p className="text-sm text-muted-foreground flex items-center gap-2 hover:text-foreground transition-colors">
   <span className="relative flex h-2.5 w-2.5">
     <span className="animate-[ping_2s_infinite] absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.6)]"></span>
+    <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.6)]"></span>
   </span>
   Open to new opportunities
 </p>
