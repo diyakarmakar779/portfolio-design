@@ -4,7 +4,7 @@ export const metadata = {
   title: 'Diya Karmakar | UX Designer',
   description: 'I design meaningful digital experiences that connect people and technology.',
   icons: {
-    icon: './favicon.svg',
+    icon: '/icon.svg',
   },
 };
 
