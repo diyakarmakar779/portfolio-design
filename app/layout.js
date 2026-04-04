@@ -1,7 +1,7 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'Sarah Chen | UX Designer',
+  title: 'Diya Karmakar | UX Designer',
   description: 'I design meaningful digital experiences that connect people and technology.',
 };
 
