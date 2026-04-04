@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import CustomCursor from '../components/ui/CustomCursor';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Linkedin, Dribbble, Github, ChevronDown, X, Twitter, Instagram } from 'lucide-react';
+import { Menu } from 'lucide-react';
 
 // Animation variants
 const fadeInUp = {
@@ -94,26 +95,26 @@ The result is a refined shopping experience that blends elegance, clarity, and f
     figmaLink: 'https://www.figma.com/file/QtN4yzDGeE0Kec9mkGSfPd/E-Commerce-Watch-Store?type=design&node-id=1%3A2&mode=design&t=fwVIRULq5bV2lyxN-1',
     image: '/projects/watch.png',
   },
-    {
-    id: 4,
-    title: 'Fluid — Mental Health Support',
-    description: 'Designing a safe, anonymous space for users to manage stress and connect during the pandemic.',
-    fullDescription: `Fluid is a mental health platform designed to support users dealing with stress, anxiety, and isolation during the pandemic. The goal was to create a safe, accessible space where users could express themselves freely and seek support without fear of judgment.
+//     {
+//     id: 4,
+//     title: 'Fluid — Mental Health Support',
+//     description: 'Designing a safe, anonymous space for users to manage stress and connect during the pandemic.',
+//     fullDescription: `Fluid is a mental health platform designed to support users dealing with stress, anxiety, and isolation during the pandemic. The goal was to create a safe, accessible space where users could express themselves freely and seek support without fear of judgment.
 
-The platform combines stress-reducing techniques with community-driven support. Users can share their thoughts anonymously, connect with others facing similar challenges, and access professional guidance when needed.
+// The platform combines stress-reducing techniques with community-driven support. Users can share their thoughts anonymously, connect with others facing similar challenges, and access professional guidance when needed.
 
-The design prioritizes emotional comfort — using calm visuals, minimal interfaces, and intuitive flows to reduce cognitive and emotional load. Every interaction is designed to feel safe, private, and supportive.
+// The design prioritizes emotional comfort — using calm visuals, minimal interfaces, and intuitive flows to reduce cognitive and emotional load. Every interaction is designed to feel safe, private, and supportive.
 
-Fluid shifts the experience from passive consumption to active emotional support, helping users feel heard, understood, and less alone.`,
-    tags: ['UX Design', 'Mental Health', 'Community'],
-    year: '2022',
-    role: 'UX Designer',
-    impact: 'Created a safe, supportive digital environment that encourages emotional expression and connection.',
-    color: 'from-blue-500/20 to-cyan-500/20',
-    figmaLink: 'https://www.figma.com/file/pUqhGUloAghPb1661sng1b?embed_host=notion&kind=file&node-id=0%3A1&page-selector=0&viewer=1',
-    image: '/projects/habitual.png',
+// Fluid shifts the experience from passive consumption to active emotional support, helping users feel heard, understood, and less alone.`,
+//     tags: ['UX Design', 'Mental Health', 'Community'],
+//     year: '2022',
+//     role: 'UX Designer',
+//     impact: 'Created a safe, supportive digital environment that encourages emotional expression and connection.',
+//     color: 'from-blue-500/20 to-cyan-500/20',
+//     figmaLink: 'https://www.figma.com/file/pUqhGUloAghPb1661sng1b?embed_host=notion&kind=file&node-id=0%3A1&page-selector=0&viewer=1',
+//     image: '/projects/habitual.png',
 
-  },
+//   },
 ];
 
 // Floating Skill Chip Component
@@ -412,9 +413,9 @@ function StackingProjectCard({ project, index, totalProjects }) {
   );
 }
 
-// Navigation Component
 function Navigation() {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -423,39 +424,110 @@ function Navigation() {
   }, []);
 
   return (
-    <motion.nav
-      initial={{ y: -20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, delay: 0.2 }}
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${scrolled ? 'bg-background/80 backdrop-blur-xl border-b border-border/50' : ''}`}
-    >
-      <div className="max-w-6xl mx-auto px-6 py-5 flex justify-between items-center">
-        <a href="#" className="text-lg font-semibold text-foreground">
-          DK.
-        </a>
-        <div className="flex items-center gap-6">
-  <a href="#about" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-    About
-  </a>
-  <a href="#work" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-    Work
-  </a>
-  <a href="#contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-    Contact
-  </a>
+    <>
+      <motion.nav
+        initial={{ y: -20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.6, delay: 0.2 }}
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+          scrolled
+            ? 'bg-background/80 backdrop-blur-xl border-b border-border/50'
+            : ''
+        }`}
+      >
+        <div className="max-w-6xl mx-auto px-6 py-5 flex justify-between items-center">
+          
+          {/* Logo */}
+          <a href="#" className="text-lg font-semibold text-foreground">
+            DK.
+          </a>
 
-  {/* CTA Button */}
-  <a
-    href="https://calendly.com/diyakarmakar-uiux/introductory-call"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="ml-2 px-4 py-2 rounded-full bg-foreground text-background text-sm font-medium hover:bg-foreground/90 transition-all hover:scale-105"
-  >
-    Schedule a Call →
-  </a>
-</div>
-      </div>
-    </motion.nav>
+          {/* Desktop Nav */}
+          <div className="hidden md:flex items-center gap-6">
+            <a href="#about" className="text-sm text-muted-foreground hover:text-foreground">
+              About
+            </a>
+            <a href="#work" className="text-sm text-muted-foreground hover:text-foreground">
+              Work
+            </a>
+            <a href="#contact" className="text-sm text-muted-foreground hover:text-foreground">
+              Contact
+            </a>
+
+            <a
+              href="https://calendly.com/diyakarmakar-uiux/introductory-call"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-2 px-4 py-2 rounded-full bg-foreground text-background text-sm font-medium hover:bg-foreground/90"
+            >
+              Schedule →
+            </a>
+          </div>
+
+          {/* Mobile Hamburger */}
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="md:hidden p-2 rounded-lg bg-secondary border border-border/50"
+          >
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+      </motion.nav>
+
+      {/* Mobile Menu */}
+      <AnimatePresence>
+  {menuOpen && (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-50 bg-background/95 backdrop-blur-xl p-8 flex flex-col justify-between"
+    >
+      {/* Close */}
+      <button
+        onClick={() => setMenuOpen(false)}
+        className="absolute top-6 right-6"
+      >
+        <X size={24} />
+      </button>
+
+      {/* Links */}
+      <motion.div
+        initial="hidden"
+        animate="show"
+        variants={{
+          hidden: {},
+          show: { transition: { staggerChildren: 0.1 } }
+        }}
+        className="flex flex-col gap-8 text-3xl font-semibold mt-20"
+      >
+        {["About", "Work", "Contact"].map((item) => (
+          <motion.a
+            key={item}
+            href={`#${item.toLowerCase()}`}
+            onClick={() => setMenuOpen(false)}
+            variants={{
+              hidden: { opacity: 0, y: 20 },
+              show: { opacity: 1, y: 0 }
+            }}
+          >
+            {item}
+          </motion.a>
+        ))}
+      </motion.div>
+
+      {/* CTA */}
+      <a
+        href="https://calendly.com/diyakarmakar-uiux/introductory-call"
+        target="_blank"
+        className="px-6 py-4 rounded-full bg-foreground text-background text-center text-lg font-medium"
+      >
+        Schedule a Call
+      </a>
+    </motion.div>
+  )}
+</AnimatePresence>
+    </>
   );
 }
 
