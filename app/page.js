@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Linkedin, Dribbble, Github, ChevronDown, X, Twitter } from 'lucide-react';
+import { ArrowUpRight, Linkedin, Dribbble, Github, ChevronDown, X, Twitter, Instagram } from 'lucide-react';
 
 // Animation variants
 const fadeInUp = {
@@ -694,7 +694,8 @@ function ContactSection() {
           {[
             { icon: Linkedin, href: 'https://www.linkedin.com/in/diya-karmakar/', label: 'LinkedIn' },
             { icon: Github, href: 'https://github.com/diyakarmakar779', label: 'GitHub' },
-             { icon: Twitter, href: 'https://x.com/diya_karmakar_', label: 'Twitter' }
+             { icon: Twitter, href: 'https://x.com/diya_karmakar_', label: 'Twitter' },
+            { icon: Instagram, href: 'https://www.instagram.com/_diyakarmakar_/', label: 'Instagram' }
           ].map(({ icon: Icon, href, label }) => (
             <a
               key={label}
