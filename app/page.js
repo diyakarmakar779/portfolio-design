@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import CustomCursor from '@/components/ui/custom-cursor';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Linkedin, Dribbble, Github, ChevronDown, X, Twitter, Instagram } from 'lucide-react';
 
@@ -745,6 +746,7 @@ function Footer() {
 export default function App() {
   return (
     <main className="relative">
+    <CustomCursor />
       <Navigation />
       <HeroSection />
       <AboutSection />
