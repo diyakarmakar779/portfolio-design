@@ -50,7 +50,7 @@ The outcome is a more intentional shopping journey that prioritizes clarity, red
     impact: 'Reduced decision fatigue and improved product discovery through personalized recommendations.',
     color: 'from-purple-500/20 to-pink-500/20',
     figmaLink: 'https://www.figma.com/design/UpFyn4ifRVSWnVH0WKpHEd/Habitual-Personal-Project-?node-id=0-1&p=f&t=AaE6RDRT2av6ASG9-0',
-    image: '/projects/habitual.png',
+    image: '../habitual.png',
   },
 
 
@@ -705,6 +705,7 @@ function ContactSection() {
         >
           {[
             { icon: Linkedin, href: 'https://www.linkedin.com/in/diya-karmakar/', label: 'LinkedIn' },
+            { icon: Dribbble, href: 'https://dribbble.com/Diya_Karmakar', label: 'Dribbble' }
             { icon: Github, href: 'https://github.com/diyakarmakar779', label: 'GitHub' },
              { icon: Twitter, href: 'https://x.com/diya_karmakar_', label: 'Twitter' },
             { icon: Instagram, href: 'https://www.instagram.com/_diyakarmakar_/', label: 'Instagram' }
