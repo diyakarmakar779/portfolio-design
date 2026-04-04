@@ -32,16 +32,22 @@ const skills = [
 // Projects data
 const projects = [
   {
-    id: 1,
-    title: 'Mindful Finance',
-    description: 'Redesigning the mobile banking experience to reduce financial anxiety and promote healthier spending habits.',
-    fullDescription: 'A comprehensive redesign of a mobile banking app focused on mental health and financial wellness. The project involved extensive user research with over 200 participants, identifying key pain points in traditional banking apps that contribute to financial anxiety. The solution includes calming visual design, spending insights presented in a non-judgmental way, and customizable notifications that respect users\' mental space.',
-    tags: ['UX Research', 'Mobile Design', 'Fintech'],
-    year: '2024',
-    role: 'Lead UX Designer',
-    duration: '6 months',
-    color: 'from-blue-500/20 to-purple-500/20'
-  },
+  id: 2,
+  title: 'Habitual — Personalized Commerce',
+  description: 'Reducing decision fatigue through a personalized shopping experience driven by user behavior.',
+  fullDescription: 'Habitual is a concept eCommerce platform designed to rethink how people discover products in an age of overwhelming choice. Today’s users are constantly exposed to endless options, often leading to decision fatigue and time wasted searching for what actually fits their needs.
+
+This project explores how personalization can shift the experience from searching to discovering. By leveraging behavioral signals such as past purchases, browsing patterns, and user interests, Habitual delivers curated product recommendations that feel intuitive and relevant.
+
+The design focuses on creating a calm, frictionless experience — removing clutter, simplifying decision-making, and guiding users toward meaningful choices without overwhelming them. Instead of forcing users to adapt to the platform, Habitual adapts to the user, making the experience feel effortless and human.
+
+The outcome is a more intentional shopping journey that prioritizes clarity, reduces cognitive load, and allows users to focus on what matters beyond the screen.',
+  tags: ['UX Design', 'E-commerce', 'Personalization'],
+  year: '2024',
+  role: 'UX Designer',
+  impact: 'Reduced decision fatigue and created a more intuitive, user-centered shopping experience.',
+  color: 'from-purple-500/20 to-pink-500/20'
+},
   {
     id: 2,
     title: 'Healthcare Connect',
