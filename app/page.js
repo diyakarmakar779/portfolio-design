@@ -46,29 +46,13 @@ The outcome is a more intentional shopping journey that prioritizes clarity, red
     year: '2024',
     role: 'Product & UX Designer',
     impact: 'Reduced decision fatigue and improved product discovery through personalized recommendations.',
-    color: 'from-purple-500/20 to-pink-500/20'
+    color: 'from-purple-500/20 to-pink-500/20',
+    figmaLink: 'https://www.figma.com/design/UpFyn4ifRVSWnVH0WKpHEd/Habitual-Personal-Project-?node-id=0-1&p=f&t=AaE6RDRT2av6ASG9-0'
   },
+
 
   {
     id: 2,
-    title: 'Fluid — Mental Health Support',
-    description: 'Designing a safe, anonymous space for users to manage stress and connect during the pandemic.',
-    fullDescription: `Fluid is a mental health platform designed to support users dealing with stress, anxiety, and isolation during the pandemic. The goal was to create a safe, accessible space where users could express themselves freely and seek support without fear of judgment.
-
-The platform combines stress-reducing techniques with community-driven support. Users can share their thoughts anonymously, connect with others facing similar challenges, and access professional guidance when needed.
-
-The design prioritizes emotional comfort — using calm visuals, minimal interfaces, and intuitive flows to reduce cognitive and emotional load. Every interaction is designed to feel safe, private, and supportive.
-
-Fluid shifts the experience from passive consumption to active emotional support, helping users feel heard, understood, and less alone.`,
-    tags: ['UX Design', 'Mental Health', 'Community'],
-    year: '2024',
-    role: 'UX Designer',
-    impact: 'Created a safe, supportive digital environment that encourages emotional expression and connection.',
-    color: 'from-blue-500/20 to-cyan-500/20'
-  },
-
-  {
-    id: 3,
     title: 'Fit Greens Deli — Experience Redesign',
     description: 'Enhancing a healthy food ordering experience with a focus on simplicity and delight.',
     fullDescription: `Fit Greens Deli is a health-focused food brand centered around fresh, vegan meals. This project focused on redesigning the digital ordering experience to better reflect the brand’s values — simplicity, freshness, and quality.
@@ -79,15 +63,16 @@ The experience was designed to feel light, natural, and satisfying — mirroring
 
 This project was recognized with AIR 1 in a Visual Design Hiring Challenge, highlighting excellence in both aesthetics and usability.`,
     tags: ['Product Design', 'Food Tech', 'Visual Design'],
-    year: '2022',
+    year: '2023',
     role: 'Product Designer',
     impact: 'Delivered a refined user experience that improved usability and elevated brand perception.',
     color: 'from-green-500/20 to-lime-500/20',
-    highlight: '🏆 AIR 1 — Visual Design Hiring Challenge'
+    highlight: '🏆 AIR 1 — Visual Design Hiring Challenge',
+    figmaLink: 'figma.com/file/DF3XrZGD4CV3EYDsBiotwD/Fit-Greens-Deli?type=design&node-id=619%3A87&mode=design&t=0mI6A8v8wChWXCpy-1'
   },
 
   {
-    id: 4,
+    id: 3,
     title: 'EleganceTime — Luxury Watch Store',
     description: 'Crafting a premium e-commerce experience for high-end timepieces.',
     fullDescription: `EleganceTime is a luxury eCommerce platform designed to showcase and sell high-end watches through an immersive digital experience. The challenge was to balance aesthetics with usability while handling complex product exploration.
@@ -101,8 +86,28 @@ The result is a refined shopping experience that blends elegance, clarity, and f
     year: '2023',
     role: 'Product Designer',
     impact: 'Created a premium, intuitive shopping experience that enhances trust and product exploration.',
-    color: 'from-amber-500/20 to-orange-500/20'
-  }
+    color: 'from-amber-500/20 to-orange-500/20',
+    figmaLink: 'https://www.figma.com/file/QtN4yzDGeE0Kec9mkGSfPd/E-Commerce-Watch-Store?type=design&node-id=1%3A2&mode=design&t=fwVIRULq5bV2lyxN-1'
+  },
+    {
+    id: 4,
+    title: 'Fluid — Mental Health Support',
+    description: 'Designing a safe, anonymous space for users to manage stress and connect during the pandemic.',
+    fullDescription: `Fluid is a mental health platform designed to support users dealing with stress, anxiety, and isolation during the pandemic. The goal was to create a safe, accessible space where users could express themselves freely and seek support without fear of judgment.
+
+The platform combines stress-reducing techniques with community-driven support. Users can share their thoughts anonymously, connect with others facing similar challenges, and access professional guidance when needed.
+
+The design prioritizes emotional comfort — using calm visuals, minimal interfaces, and intuitive flows to reduce cognitive and emotional load. Every interaction is designed to feel safe, private, and supportive.
+
+Fluid shifts the experience from passive consumption to active emotional support, helping users feel heard, understood, and less alone.`,
+    tags: ['UX Design', 'Mental Health', 'Community'],
+    year: '2024',
+    role: 'UX Designer',
+    impact: 'Created a safe, supportive digital environment that encourages emotional expression and connection.',
+    color: 'from-blue-500/20 to-cyan-500/20',
+    figmaLink: 'https://www.figma.com/file/pUqhGUloAghPb1661sng1b?embed_host=notion&kind=file&node-id=0%3A1&page-selector=0&viewer=1'
+
+  },
 ];
 
 // Floating Skill Chip Component
@@ -255,12 +260,8 @@ function ProjectModal({ project, isOpen, onClose }) {
                     <div>
                       <span className="block text-foreground font-medium">Role</span>
                       {project.role}
-                  //   </div>
-                  //   // <div>
-                  //   //   <span className="block text-foreground font-medium">Duration</span>
-                  //   //   {project.duration}
-                  //   // </div>
-                  // </div>
+                    </div>
+                  </div>
 
                   <div className="prose prose-invert max-w-none">
                     <p className="text-lg text-muted-foreground leading-relaxed">
@@ -269,13 +270,15 @@ function ProjectModal({ project, isOpen, onClose }) {
                   </div>
 
                   <div className="mt-10 pt-8 border-t border-border/50">
-                    <a
-                      href="https://www.figma.com/design/UpFyn4ifRVSWnVH0WKpHEd/Habitual-Personal-Project-?node-id=0-1&p=f&t=AaE6RDRT2av6ASG9-0"
+                   <a
+                      href={project.figmaLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-foreground text-background font-medium hover:bg-foreground/90 transition-colors"
-                    >
-                     Open in Figma
-                      <ArrowUpRight className="w-4 h-4" />
-                    </a>
+                      >
+                    Open in Figma
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
                   </div>
                 </div>
               </div>
@@ -663,6 +666,8 @@ function ContactSection() {
             <a
               key={label}
               href={href}
+              target="_blank"
+              rel="noopener noreferrer"
               className="p-4 rounded-xl bg-secondary border border-border/50 text-muted-foreground hover:text-foreground hover:border-border transition-all hover:scale-105"
               aria-label={label}
             >
