@@ -270,10 +270,13 @@ function ProjectModal({ project, isOpen, onClose }) {
                      
                     </p>
                   </div>
-                  <div className="prose prose-invert max-w-none-1">
-                    <p className="text-lg text-muted-foreground leading-relaxed-1">
+                  <div className="mt-8 p-6 rounded-2xl border border-border/50 bg-secondary/30">
+                    <span className="block text-sm font-medium text-muted-foreground mb-2">
+                        Impact
+                    </span>
+                  <p className="text-lg text-foreground leading-relaxed">
                       {project.impact}
-                    </p>
+                  </p>
                   </div>
 
                   <div className="mt-10 pt-8 border-t border-border/50">
