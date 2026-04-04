@@ -705,7 +705,7 @@ function ContactSection() {
         >
           {[
             { icon: Linkedin, href: 'https://www.linkedin.com/in/diya-karmakar/', label: 'LinkedIn' },
-            { icon: Dribbble, href: 'https://dribbble.com/Diya_Karmakar', label: 'Dribbble' }
+            { icon: Dribbble, href: 'https://dribbble.com/Diya_Karmakar', label: 'Dribbble' },
             { icon: Github, href: 'https://github.com/diyakarmakar779', label: 'GitHub' },
              { icon: Twitter, href: 'https://x.com/diya_karmakar_', label: 'Twitter' },
             { icon: Instagram, href: 'https://www.instagram.com/_diyakarmakar_/', label: 'Instagram' }
