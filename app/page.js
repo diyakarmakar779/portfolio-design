@@ -647,15 +647,13 @@ function WorkSection() {
             <StackingProjectCard
               key={project.id}
               project={project},
-              <div className="mb-6 overflow-hidden rounded-2xl border border-border/50">
-                    <img
-              src={project.image}
-              alt={project.title}
-              className="w-full h-[240px] object-cover hover:scale-105 transition-transform duration-500"
-  />
-</div>
               index={index}
               totalProjects={projects.length}
+              <img
+  src={project.image}
+  alt={project.title}
+  className="mb-6 rounded-xl border border-border/50"
+/>
             />
           ))}
         </div>
