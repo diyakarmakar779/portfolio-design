@@ -667,7 +667,7 @@ function ContactSection() {
           {[
             { icon: Linkedin, href: 'https://www.linkedin.com/in/diya-karmakar/', label: 'LinkedIn' },
             { icon: Github, href: 'https://github.com/diyakarmakar779', label: 'GitHub' },
-             { icon: Twitter, href: 'https://x.com/diya_karmakar_', label: 'X' }
+             { icon: Twitter, href: 'https://x.com/diya_karmakar_', label: 'Twitter' }
           ].map(({ icon: Icon, href, label }) => (
             <a
               key={label}
