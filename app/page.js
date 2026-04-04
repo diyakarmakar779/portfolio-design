@@ -656,9 +656,9 @@ function ContactSection() {
           className="flex justify-center gap-6"
         >
           {[
-            { icon: Linkedin, href: '#', label: 'LinkedIn' },
-            { icon: Github, href: '#', label: 'GitHub' },
-             { icon: X, href: '#', label: 'X' }
+            { icon: Linkedin, href: 'https://www.linkedin.com/in/diya-karmakar/', label: 'LinkedIn' },
+            { icon: Github, href: 'https://github.com/diyakarmakar779', label: 'GitHub' },
+             { icon: X, href: 'https://x.com/diya_karmakar_', label: 'X' }
           ].map(({ icon: Icon, href, label }) => (
             <a
               key={label}
