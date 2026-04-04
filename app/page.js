@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Linkedin, Dribbble, Github, ChevronDown, X } from 'lucide-react';
+import { ArrowUpRight, Linkedin, Dribbble, Github, ChevronDown, X, Twitter } from 'lucide-react';
 
 // Animation variants
 const fadeInUp = {
@@ -62,13 +62,13 @@ The challenge was to create a seamless journey from discovery to delivery while 
 The experience was designed to feel light, natural, and satisfying — mirroring the essence of the food itself. From browsing to checkout, every interaction reinforces clarity and ease.
 
 This project was recognized with AIR 1 in a Visual Design Hiring Challenge, highlighting excellence in both aesthetics and usability.`,
-    tags: ['Product Design', 'Food Tech', 'Visual Design'],
+    tags: ['Product Design', 'Food Tech', 'Visual Design', 'Brand Indentity Design'],
     year: '2023',
     role: 'Product Designer',
     impact: 'Delivered a refined user experience that improved usability and elevated brand perception.',
     color: 'from-green-500/20 to-lime-500/20',
     highlight: '🏆 AIR 1 — Visual Design Hiring Challenge',
-    figmaLink: 'figma.com/file/DF3XrZGD4CV3EYDsBiotwD/Fit-Greens-Deli?type=design&node-id=619%3A87&mode=design&t=0mI6A8v8wChWXCpy-1'
+    figmaLink: 'https://www.figma.com/design/DF3XrZGD4CV3EYDsBiotwD/Fit-Greens-Deli?node-id=619-87&t=NBEFVpzDyWaBK90U-1'
   },
 
   {
@@ -101,7 +101,7 @@ The design prioritizes emotional comfort — using calm visuals, minimal interfa
 
 Fluid shifts the experience from passive consumption to active emotional support, helping users feel heard, understood, and less alone.`,
     tags: ['UX Design', 'Mental Health', 'Community'],
-    year: '2024',
+    year: '2022',
     role: 'UX Designer',
     impact: 'Created a safe, supportive digital environment that encourages emotional expression and connection.',
     color: 'from-blue-500/20 to-cyan-500/20',
@@ -266,6 +266,12 @@ function ProjectModal({ project, isOpen, onClose }) {
                   <div className="prose prose-invert max-w-none">
                     <p className="text-lg text-muted-foreground leading-relaxed">
                       {project.fullDescription}
+                     
+                    </p>
+                  </div>
+                  <div className="prose prose-invert max-w-none-1">
+                    <p className="text-lg text-muted-foreground leading-relaxed-1">
+                      {project.impact}
                     </p>
                   </div>
 
@@ -549,7 +555,7 @@ function AboutSection() {
 
         <motion.div variants={fadeInUp} className="space-y-6 text-lg text-muted-foreground leading-relaxed">
           <p>
-            With over 4+ years of experience spanning fintech, healthcare, and consumer products, I've learned that the best design is often invisible — it removes friction and helps people accomplish their goals effortlessly.
+            With over 4+ years of experience spanning fintech, healthcare, and consumer products, I've learned that the best design is often invisible, it removes friction and helps people accomplish their goals effortlessly.
           </p>
           <p>
             I believe in research-driven design, collaborative processes, and the power of iteration. Every project starts with understanding the people we're designing for and ends with measurable impact.
@@ -563,7 +569,7 @@ function AboutSection() {
           variants={fadeInUp}
           className="mt-12 flex flex-wrap gap-3"
         >
-          {['User Research', 'Product Strategy', 'Interaction Design', 'Design Systems', 'Prototyping', 'Data Analysis'].map((skill, i) => (
+          {['AI','Behavioural UX','Mobile UX', 'Product Thinking', '', 'Design Systems', 'Advanced Prototyping', 'Web Design', 'Deck Design'].map((skill, i) => (
             <span key={i} className="px-4 py-2 rounded-lg bg-secondary border border-border/50 text-sm font-medium text-foreground">
               {skill}
             </span>
@@ -661,7 +667,7 @@ function ContactSection() {
           {[
             { icon: Linkedin, href: 'https://www.linkedin.com/in/diya-karmakar/', label: 'LinkedIn' },
             { icon: Github, href: 'https://github.com/diyakarmakar779', label: 'GitHub' },
-             { icon: X, href: 'https://x.com/diya_karmakar_', label: 'X' }
+             { icon: Twitter, href: 'https://x.com/diya_karmakar_', label: 'X' }
           ].map(({ icon: Icon, href, label }) => (
             <a
               key={label}
