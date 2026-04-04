@@ -49,7 +49,8 @@ The outcome is a more intentional shopping journey that prioritizes clarity, red
     role: 'Product & UX Designer',
     impact: 'Reduced decision fatigue and improved product discovery through personalized recommendations.',
     color: 'from-purple-500/20 to-pink-500/20',
-    figmaLink: 'https://www.figma.com/design/UpFyn4ifRVSWnVH0WKpHEd/Habitual-Personal-Project-?node-id=0-1&p=f&t=AaE6RDRT2av6ASG9-0'
+    figmaLink: 'https://www.figma.com/design/UpFyn4ifRVSWnVH0WKpHEd/Habitual-Personal-Project-?node-id=0-1&p=f&t=AaE6RDRT2av6ASG9-0',
+    image: '/projects/habitual.png',
   },
 
 
@@ -70,7 +71,8 @@ This project was recognized with AIR 1 in a Visual Design Hiring Challenge, high
     impact: 'Delivered a refined user experience that improved usability and elevated brand perception.',
     color: 'from-green-500/20 to-lime-500/20',
     highlight: '🏆 AIR 1 — Visual Design Hiring Challenge',
-    figmaLink: 'https://www.figma.com/design/DF3XrZGD4CV3EYDsBiotwD/Fit-Greens-Deli?node-id=619-87&t=NBEFVpzDyWaBK90U-1'
+    figmaLink: 'https://www.figma.com/design/DF3XrZGD4CV3EYDsBiotwD/Fit-Greens-Deli?node-id=619-87&t=NBEFVpzDyWaBK90U-1',
+    image: '/projects/habitual.png',
   },
 
   {
@@ -89,7 +91,8 @@ The result is a refined shopping experience that blends elegance, clarity, and f
     role: 'Product Designer',
     impact: 'Created a premium, intuitive shopping experience that enhances trust and product exploration.',
     color: 'from-amber-500/20 to-orange-500/20',
-    figmaLink: 'https://www.figma.com/file/QtN4yzDGeE0Kec9mkGSfPd/E-Commerce-Watch-Store?type=design&node-id=1%3A2&mode=design&t=fwVIRULq5bV2lyxN-1'
+    figmaLink: 'https://www.figma.com/file/QtN4yzDGeE0Kec9mkGSfPd/E-Commerce-Watch-Store?type=design&node-id=1%3A2&mode=design&t=fwVIRULq5bV2lyxN-1',
+    image: '/projects/habitual.png',
   },
     {
     id: 4,
@@ -107,7 +110,8 @@ Fluid shifts the experience from passive consumption to active emotional support
     role: 'UX Designer',
     impact: 'Created a safe, supportive digital environment that encourages emotional expression and connection.',
     color: 'from-blue-500/20 to-cyan-500/20',
-    figmaLink: 'https://www.figma.com/file/pUqhGUloAghPb1661sng1b?embed_host=notion&kind=file&node-id=0%3A1&page-selector=0&viewer=1'
+    figmaLink: 'https://www.figma.com/file/pUqhGUloAghPb1661sng1b?embed_host=notion&kind=file&node-id=0%3A1&page-selector=0&viewer=1',
+    image: '/projects/habitual.png',
 
   },
 ];
@@ -567,7 +571,7 @@ function AboutSection() {
           variants={fadeInUp}
           className="text-sm font-mono text-muted-foreground mb-6 block"
         >
-          01 — About
+          02 — About
         </motion.span>
 
         <motion.h2
@@ -626,7 +630,7 @@ function WorkSection() {
           viewport={{ once: true }}
           className="text-sm font-mono text-muted-foreground mb-6 block"
         >
-          02 — Selected Work
+          01 — Selected Work
         </motion.span>
 
         <motion.h2
@@ -635,14 +639,21 @@ function WorkSection() {
           viewport={{ once: true }}
           className="text-3xl md:text-4xl font-semibold mb-16"
         >
-          Projects that made an impact
+          Featured Projects
         </motion.h2>
 
         <div className="relative">
           {projects.map((project, index) => (
             <StackingProjectCard
               key={project.id}
-              project={project}
+              project={project},
+              <div className="mb-6 overflow-hidden rounded-2xl border border-border/50">
+                    <img
+              src={project.image}
+              alt={project.title}
+              className="w-full h-[240px] object-cover hover:scale-105 transition-transform duration-500"
+  />
+</div>
               index={index}
               totalProjects={projects.length}
             />
