@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import CustomCursor from '@/components/ui/custom-cursor';
+import CustomCursor from '../components/ui/CustomCursor';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Linkedin, Dribbble, Github, ChevronDown, X, Twitter, Instagram } from 'lucide-react';
 
