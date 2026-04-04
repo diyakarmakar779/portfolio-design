@@ -646,7 +646,7 @@ function WorkSection() {
           {projects.map((project, index) => (
             <StackingProjectCard
               key={project.id}
-              project={project},
+              project={project}
               index={index}
               totalProjects={projects.length}
               <img
