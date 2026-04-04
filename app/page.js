@@ -352,6 +352,15 @@ function StackingProjectCard({ project, index, totalProjects }) {
             transition={{ duration: 0.3 }}
           >
             <div className="bg-card rounded-[23px] p-8 md:p-10">
+
+  {/* IMAGE HERE */}
+  <div className="mb-6 overflow-hidden rounded-2xl border border-border/50">
+    <img
+      src={project.image}
+      alt={project.title}
+      className="w-full h-auto object-cover"
+    />
+  </div>
               <div className="flex justify-between items-start mb-6">
                 <span className="text-sm text-muted-foreground font-mono">{project.year}</span>
                 <motion.div
