@@ -11,6 +11,17 @@ const fadeInUp = {
   transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
 };
 
+const words = ['effortless', 'intelligent', 'adaptive', 'human'];
+        const [currentWord, setCurrentWord] = useState(0);
+
+        useEffect(() => {
+  const interval = setInterval(() => {
+    setCurrentWord((prev) => (prev + 1) % words.length);
+  }, 2000); // change every 2s
+
+  return () => clearInterval(interval);
+}, []);
+
 const staggerContainer = {
   animate: {
     transition: {
@@ -469,16 +480,6 @@ function HeroSection() {
           </span>
         </motion.div>
 
-        const words = ['effortless', 'intelligent', 'adaptive', 'human'];
-        const [currentWord, setCurrentWord] = useState(0);
-
-        useEffect(() => {
-  const interval = setInterval(() => {
-    setCurrentWord((prev) => (prev + 1) % words.length);
-  }, 2000); // change every 2s
-
-  return () => clearInterval(interval);
-}, []);
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -487,19 +488,19 @@ function HeroSection() {
         >
          <span className="text-gradient">
   Designing products that feel{' '}
-  <span className="relative inline-block min-w-[180px]">
+ <span className="relative inline-block w-[200px] text-left">
     <AnimatePresence mode="wait">
-      <motion.span
-        key={currentWord}
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -10 }}
-        transition={{ duration: 0.4 }}
-        className="absolute left-0"
-      >
-        {words[currentWord]}
-      </motion.span>
-    </AnimatePresence>
+  <motion.span
+    key={currentWord}
+    initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }}
+    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+    exit={{ opacity: 0, y: -20, filter: 'blur(8px)' }}
+    transition={{ duration: 0.5 }}
+    className="absolute left-0 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent"
+  >
+    {words[currentWord]}
+  </motion.span>
+</AnimatePresence>
   </span>
 </span>
           <br />
