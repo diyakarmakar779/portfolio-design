@@ -39,7 +39,7 @@ const projects = [
 
 This project explores how personalization can shift the experience from searching to discovering. By leveraging behavioral signals such as past purchases, browsing patterns, and user interests, Habitual delivers curated product recommendations that feel intuitive and relevant.
 
-The design focuses on creating a calm, frictionless experience — removing clutter, simplifying decision-making, and guiding users toward meaningful choices without overwhelming them. Instead of forcing users to adapt to the platform, Habitual adapts to the user, making the experience feel effortless and human.
+The design focuses on creating a calm, frictionless experience removing clutter, simplifying decision-making, and guiding users toward meaningful choices without overwhelming them. Instead of forcing users to adapt to the platform, Habitual adapts to the user, making the experience feel effortless and human.
 
 The outcome is a more intentional shopping journey that prioritizes clarity, reduces cognitive load, and allows users to focus on what matters beyond the screen.`,
     tags: ['Product Design', 'E-commerce', 'Personalization'],
@@ -59,7 +59,7 @@ The outcome is a more intentional shopping journey that prioritizes clarity, red
 
 The challenge was to create a seamless journey from discovery to delivery while maintaining a strong emotional connection with the brand. The solution introduced a clean, intuitive interface, improved navigation, and a more engaging ordering flow.
 
-The experience was designed to feel light, natural, and satisfying — mirroring the essence of the food itself. From browsing to checkout, every interaction reinforces clarity and ease.
+The experience was designed to feel light, natural, and satisfying, mirroring the essence of the food itself. From browsing to checkout, every interaction reinforces clarity and ease.
 
 This project was recognized with AIR 1 in a Visual Design Hiring Challenge, highlighting excellence in both aesthetics and usability.`,
     tags: ['Product Design', 'Food Tech', 'Visual Design', 'Brand Indentity Design'],
@@ -415,11 +415,27 @@ function Navigation() {
         <a href="#" className="text-lg font-semibold text-foreground">
           DK.
         </a>
-        <div className="flex items-center gap-8">
-          <a href="#about" className="text-sm text-muted-foreground hover:text-foreground transition-colors">About</a>
-          <a href="#work" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Work</a>
-          <a href="#contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Contact</a>
-        </div>
+        <div className="flex items-center gap-6">
+  <a href="#about" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+    About
+  </a>
+  <a href="#work" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+    Work
+  </a>
+  <a href="#contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+    Contact
+  </a>
+
+  {/* CTA Button */}
+  <a
+    href="https://calendly.com/diyakarmakar-uiux/introductory-call"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="ml-2 px-4 py-2 rounded-full bg-foreground text-background text-sm font-medium hover:bg-foreground/90 transition-all hover:scale-105"
+  >
+    Schedule a Call →
+  </a>
+</div>
       </div>
     </motion.nav>
   );
@@ -569,7 +585,18 @@ function AboutSection() {
           variants={fadeInUp}
           className="mt-12 flex flex-wrap gap-3"
         >
-          {['AI','Behavioural UX','Mobile UX', 'Product Thinking', '', 'Design Systems', 'Advanced Prototyping', 'Web Design', 'Deck Design'].map((skill, i) => (
+          {[ 'AI-Driven Product Design',
+  'UX Strategy',
+  'Behavioral UX',
+  'Product Thinking',
+  'Design Systems',
+  'Advanced Prototyping',
+  'Frontend Development',
+  'Human-AI Interaction',
+  'Prompt Design',
+  'No-Code / Low-Code (Framer, Webflow)',
+  'Mobile UX',
+  'Web Design'].map((skill, i) => (
             <span key={i} className="px-4 py-2 rounded-lg bg-secondary border border-border/50 text-sm font-medium text-foreground">
               {skill}
             </span>
