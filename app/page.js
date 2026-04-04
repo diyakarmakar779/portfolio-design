@@ -92,7 +92,7 @@ The result is a refined shopping experience that blends elegance, clarity, and f
     impact: 'Created a premium, intuitive shopping experience that enhances trust and product exploration.',
     color: 'from-amber-500/20 to-orange-500/20',
     figmaLink: 'https://www.figma.com/file/QtN4yzDGeE0Kec9mkGSfPd/E-Commerce-Watch-Store?type=design&node-id=1%3A2&mode=design&t=fwVIRULq5bV2lyxN-1',
-    image: '/projects/luxury-watch.png',
+    image: '/projects/watch.png',
   },
     {
     id: 4,
