@@ -477,12 +477,11 @@ function HeroSection() {
           className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-8 leading-[1.1]"
         >
          <span className="text-gradient">
-  Designing products that feel effortless
+  I design meaningful 
  <span className="relative inline-block w-[200px] text-left">
   </span>
-</span>
           <br />
-          <span className="text-foreground">powered by behavior, shaped by AI, and built to ship.</span>
+          <span className="text-foreground">digital experiences</span>
         </motion.h1>
 
         <motion.p
