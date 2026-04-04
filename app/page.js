@@ -471,19 +471,19 @@ function HeroSection() {
         </motion.div>
 
         <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-8 leading-[1.1]"
-        >
-         <span className="text-gradient">
-  I design meaningful 
- <span className="relative inline-block w-[200px] text-left">
+  initial={{ opacity: 0, y: 30 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.8, delay: 0.5 }}
+  className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-8 leading-[1.1]"
+>
+  <span className="text-gradient">
+    I design meaningful
   </span>
-          <br />
-          <span className="text-foreground">digital experiences</span>
-        </motion.h1>
-
+  <br />
+  <span className="text-foreground">
+    digital experiences
+  </span>
+</motion.h1>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
