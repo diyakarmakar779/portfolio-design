@@ -652,10 +652,10 @@ function ContactSection() {
 
         <motion.div variants={fadeInUp} className="mb-16">
           <a
-            href="mailto:diyakarmakar668@gmail.com"
+            href="mailto:diyakarmakar.uiux@gmail.com"
             className="inline-flex items-center gap-3 text-2xl md:text-3xl font-medium text-foreground hover:text-muted-foreground transition-colors group"
           >
-            hello@diyakarmakar.design
+            diyakarmakar.uiux@gmail.com
             <ArrowUpRight className="w-6 h-6 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
           </a>
         </motion.div>
