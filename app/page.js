@@ -21,65 +21,87 @@ const staggerContainer = {
 
 // Skills data for floating chips with gradients
 const skills = [
-  { label: 'Data-driven Designer', x: '3%', y: '20%', delay: 0, gradient: 'from-violet-500/30 to-purple-600/30', hoverGradient: 'from-violet-500/50 to-purple-600/50' },
-  { label: 'UI/UX', x: '85%', y: '12%', delay: 0.2, gradient: 'from-cyan-500/30 to-blue-600/30', hoverGradient: 'from-cyan-500/50 to-blue-600/50' },
-  { label: 'Wireframing', x: '2%', y: '75%', delay: 0.4, gradient: 'from-emerald-500/30 to-teal-600/30', hoverGradient: 'from-emerald-500/50 to-teal-600/50' },
-  { label: 'Prototyping', x: '88%', y: '70%', delay: 0.6, gradient: 'from-rose-500/30 to-pink-600/30', hoverGradient: 'from-rose-500/50 to-pink-600/50' },
-  { label: 'User Research', x: '5%', y: '48%', delay: 0.8, gradient: 'from-amber-500/30 to-orange-600/30', hoverGradient: 'from-amber-500/50 to-orange-600/50' },
-  { label: 'Claude Code', x: '82%', y: '42%', delay: 1, gradient: 'from-indigo-500/30 to-violet-600/30', hoverGradient: 'from-indigo-500/50 to-violet-600/50' },
+  { label: 'Product Design',x: '15%', y: '25%', delay: 0, gradient: 'from-violet-500/30 to-purple-600/30', hoverGradient: 'from-violet-500/50 to-purple-600/50' },
+  { label: 'UX Strategy', x: '70%', y: '20%', delay: 0.2, gradient: 'from-cyan-500/30 to-blue-600/30', hoverGradient: 'from-cyan-500/50 to-blue-600/50' },
+  { label: 'AI-Assisted Design', x: '20%', y: '65%', delay: 0.4, gradient: 'from-emerald-500/30 to-teal-600/30', hoverGradient: 'from-emerald-500/50 to-teal-600/50' },
+  { label: 'Prototyping & Interaction', x: '65%', y: '70%', delay: 0.6, gradient: 'from-rose-500/30 to-pink-600/30', hoverGradient: 'from-rose-500/50 to-pink-600/50' },
+  { label: 'User Research', x: '30%', y: '45%', delay: 0.8, gradient: 'from-amber-500/30 to-orange-600/30', hoverGradient: 'from-amber-500/50 to-orange-600/50' },
+  { label: 'Frontend Development', x: '60%', y: '45%', delay: 1, gradient: 'from-indigo-500/30 to-violet-600/30', hoverGradient: 'from-indigo-500/50 to-violet-600/50' },
 ];
 
 // Projects data
 const projects = [
   {
-  id: 2,
-  title: 'Habitual — Personalized Commerce',
-  description: 'Reducing decision fatigue through a personalized shopping experience driven by user behavior.',
-  fullDescription: `Habitual is a concept eCommerce platform designed to rethink how people discover products in an age of overwhelming choice. Today’s users are constantly exposed to endless options, often leading to decision fatigue and time wasted searching for what actually fits their needs.
+    id: 1,
+    title: 'Habitual — Personalized Commerce',
+    description: 'Reducing decision fatigue through a personalized shopping experience driven by user behavior.',
+    fullDescription: `Habitual is a concept eCommerce platform designed to rethink how people discover products in an age of overwhelming choice. Today’s users are constantly exposed to endless options, often leading to decision fatigue and time wasted searching for what actually fits their needs.
 
 This project explores how personalization can shift the experience from searching to discovering. By leveraging behavioral signals such as past purchases, browsing patterns, and user interests, Habitual delivers curated product recommendations that feel intuitive and relevant.
 
 The design focuses on creating a calm, frictionless experience — removing clutter, simplifying decision-making, and guiding users toward meaningful choices without overwhelming them. Instead of forcing users to adapt to the platform, Habitual adapts to the user, making the experience feel effortless and human.
 
 The outcome is a more intentional shopping journey that prioritizes clarity, reduces cognitive load, and allows users to focus on what matters beyond the screen.`,
-  tags: ['UX Design', 'E-commerce', 'Personalization'],
-  year: '2024',
-  role: 'UX Designer',
-  impact: 'Reduced decision fatigue and created a more intuitive, user-centered shopping experience.',
-  color: 'from-purple-500/20 to-pink-500/20'
-},
+    tags: ['Product Design', 'E-commerce', 'Personalization'],
+    year: '2024',
+    role: 'Product & UX Designer',
+    impact: 'Reduced decision fatigue and improved product discovery through personalized recommendations.',
+    color: 'from-purple-500/20 to-pink-500/20'
+  },
+
   {
     id: 2,
-    title: 'Healthcare Connect',
-    description: 'A patient-centered telehealth platform that simplifies remote consultations and medical record management.',
-    fullDescription: 'Designed an end-to-end telehealth experience that bridges the gap between patients and healthcare providers. Key features include seamless video consultations, integrated health records, prescription management, and accessibility-first design ensuring the platform works for users of all abilities. The platform saw a 40% increase in patient satisfaction scores.',
-    tags: ['Healthcare', 'UX/UI', 'Accessibility'],
+    title: 'Fluid — Mental Health Support',
+    description: 'Designing a safe, anonymous space for users to manage stress and connect during the pandemic.',
+    fullDescription: `Fluid is a mental health platform designed to support users dealing with stress, anxiety, and isolation during the pandemic. The goal was to create a safe, accessible space where users could express themselves freely and seek support without fear of judgment.
+
+The platform combines stress-reducing techniques with community-driven support. Users can share their thoughts anonymously, connect with others facing similar challenges, and access professional guidance when needed.
+
+The design prioritizes emotional comfort — using calm visuals, minimal interfaces, and intuitive flows to reduce cognitive and emotional load. Every interaction is designed to feel safe, private, and supportive.
+
+Fluid shifts the experience from passive consumption to active emotional support, helping users feel heard, understood, and less alone.`,
+    tags: ['UX Design', 'Mental Health', 'Community'],
     year: '2024',
-    role: 'Senior Product Designer',
-    duration: '8 months',
-    color: 'from-emerald-500/20 to-teal-500/20'
+    role: 'UX Designer',
+    impact: 'Created a safe, supportive digital environment that encourages emotional expression and connection.',
+    color: 'from-blue-500/20 to-cyan-500/20'
   },
+
   {
     id: 3,
-    title: 'Sustainable Marketplace',
-    description: 'E-commerce platform connecting conscious consumers with eco-friendly brands and transparent supply chains.',
-    fullDescription: 'Created a marketplace that puts sustainability at the forefront of the shopping experience. Features include carbon footprint tracking for each purchase, supply chain transparency tools, and a community-driven review system focused on environmental impact. The platform helped reduce average customer carbon footprint by 23%.',
-    tags: ['E-commerce', 'Sustainability', 'Product Design'],
-    year: '2023',
+    title: 'Fit Greens Deli — Experience Redesign',
+    description: 'Enhancing a healthy food ordering experience with a focus on simplicity and delight.',
+    fullDescription: `Fit Greens Deli is a health-focused food brand centered around fresh, vegan meals. This project focused on redesigning the digital ordering experience to better reflect the brand’s values — simplicity, freshness, and quality.
+
+The challenge was to create a seamless journey from discovery to delivery while maintaining a strong emotional connection with the brand. The solution introduced a clean, intuitive interface, improved navigation, and a more engaging ordering flow.
+
+The experience was designed to feel light, natural, and satisfying — mirroring the essence of the food itself. From browsing to checkout, every interaction reinforces clarity and ease.
+
+This project was recognized with AIR 1 in a Visual Design Hiring Challenge, highlighting excellence in both aesthetics and usability.`,
+    tags: ['Product Design', 'Food Tech', 'Visual Design'],
+    year: '2022',
     role: 'Product Designer',
-    duration: '5 months',
-    color: 'from-green-500/20 to-lime-500/20'
+    impact: 'Delivered a refined user experience that improved usability and elevated brand perception.',
+    color: 'from-green-500/20 to-lime-500/20',
+    highlight: '🏆 AIR 1 — Visual Design Hiring Challenge'
   },
+
   {
     id: 4,
-    title: 'Learning Pathways',
-    description: 'Personalized education platform using adaptive learning to create custom curriculum for each student.',
-    fullDescription: 'Developed an AI-powered learning platform that adapts to each student\'s learning style, pace, and goals. The design focuses on motivation and engagement, with progress visualization, achievement systems, and collaborative learning spaces. Student completion rates improved by 65% compared to traditional online courses.',
-    tags: ['EdTech', 'AI/ML', 'User Research'],
+    title: 'EleganceTime — Luxury Watch Store',
+    description: 'Crafting a premium e-commerce experience for high-end timepieces.',
+    fullDescription: `EleganceTime is a luxury eCommerce platform designed to showcase and sell high-end watches through an immersive digital experience. The challenge was to balance aesthetics with usability while handling complex product exploration.
+
+The design focuses on rich visuals, detailed product storytelling, and intuitive navigation. Advanced filtering and categorization help users easily explore a diverse collection, while maintaining a premium feel throughout the journey.
+
+Special attention was given to trust and security, ensuring users feel confident when purchasing high-value items online. Performance and responsiveness were also optimized to deliver a seamless experience across devices.
+
+The result is a refined shopping experience that blends elegance, clarity, and functionality.`,
+    tags: ['E-commerce', 'Product Design', 'UX/UI'],
     year: '2023',
-    role: 'UX Designer & Researcher',
-    duration: '7 months',
-    color: 'from-orange-500/20 to-amber-500/20'
+    role: 'Product Designer',
+    impact: 'Created a premium, intuitive shopping experience that enhances trust and product exploration.',
+    color: 'from-amber-500/20 to-orange-500/20'
   }
 ];
 
@@ -93,8 +115,8 @@ function FloatingChip({ label, x, y, delay, gradient, hoverGradient }) {
     const animate = () => {
       const time = Date.now() / 2500;
       setOffset({
-        x: Math.sin(time + delay * 4) * 15,
-        y: Math.cos(time + delay * 4) * 10
+        x: Math.sin(time + delay * 4) * 6,
+        y: Math.cos(time + delay * 4) * 4
       });
       animationId = requestAnimationFrame(animate);
     };
@@ -124,8 +146,8 @@ function FloatingChip({ label, x, y, delay, gradient, hoverGradient }) {
         onClick={handleClick}
         className={`relative px-5 py-2.5 rounded-full backdrop-blur-md border border-white/10 text-sm font-medium text-white/90 shadow-xl cursor-pointer overflow-hidden bg-gradient-to-r ${gradient}`}
         whileHover={{ 
-          scale: 1.1,
-          boxShadow: '0 0 30px rgba(255,255,255,0.15)'
+          scale: 1.05,
+          boxShadow: '0 0 20px rgba(255,255,255,0.08)'
         }}
         whileTap={{ scale: 0.95 }}
         animate={isClicked ? {
@@ -382,7 +404,7 @@ function Navigation() {
     >
       <div className="max-w-6xl mx-auto px-6 py-5 flex justify-between items-center">
         <a href="#" className="text-lg font-semibold text-foreground">
-          SC.
+          DK.
         </a>
         <div className="flex items-center gap-8">
           <a href="#about" className="text-sm text-muted-foreground hover:text-foreground transition-colors">About</a>
@@ -635,7 +657,6 @@ function ContactSection() {
         >
           {[
             { icon: Linkedin, href: '#', label: 'LinkedIn' },
-            { icon: Dribbble, href: '#', label: 'Dribbble' },
             { icon: Github, href: '#', label: 'GitHub' },
              { icon: X, href: '#', label: 'X' }
           ].map(({ icon: Icon, href, label }) => (
