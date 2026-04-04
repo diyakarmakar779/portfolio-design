@@ -50,7 +50,7 @@ The outcome is a more intentional shopping journey that prioritizes clarity, red
     impact: 'Reduced decision fatigue and improved product discovery through personalized recommendations.',
     color: 'from-purple-500/20 to-pink-500/20',
     figmaLink: 'https://www.figma.com/design/UpFyn4ifRVSWnVH0WKpHEd/Habitual-Personal-Project-?node-id=0-1&p=f&t=AaE6RDRT2av6ASG9-0',
-    image: '../habitual.png',
+    image: '/projects/habitual.png',
   },
 
 
@@ -92,7 +92,7 @@ The result is a refined shopping experience that blends elegance, clarity, and f
     impact: 'Created a premium, intuitive shopping experience that enhances trust and product exploration.',
     color: 'from-amber-500/20 to-orange-500/20',
     figmaLink: 'https://www.figma.com/file/QtN4yzDGeE0Kec9mkGSfPd/E-Commerce-Watch-Store?type=design&node-id=1%3A2&mode=design&t=fwVIRULq5bV2lyxN-1',
-    image: '/projects/habitual.png',
+    image: '/projects/luxury-watch.png',
   },
     {
     id: 4,
