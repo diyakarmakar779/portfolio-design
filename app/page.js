@@ -72,7 +72,7 @@ This project was recognized with AIR 1 in a Visual Design Hiring Challenge, high
     color: 'from-green-500/20 to-lime-500/20',
     highlight: '🏆 AIR 1 — Visual Design Hiring Challenge',
     figmaLink: 'https://www.figma.com/design/DF3XrZGD4CV3EYDsBiotwD/Fit-Greens-Deli?node-id=619-87&t=NBEFVpzDyWaBK90U-1',
-    image: '/projects/habitual.png',
+    image: '/projects/deli-Cover.png',
   },
 
   {
