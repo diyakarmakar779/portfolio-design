@@ -649,11 +649,6 @@ function WorkSection() {
               project={project}
               index={index}
               totalProjects={projects.length}
-              <img
-  src={project.image}
-  alt={project.title}
-  className="mb-6 rounded-xl border border-border/50"
-/>
             />
           ))}
         </div>
