@@ -23,10 +23,10 @@ const staggerContainer = {
 const skills = [
   { label: 'Product Design',x: '15%', y: '25%', delay: 0, gradient: 'from-violet-500/30 to-purple-600/30', hoverGradient: 'from-violet-500/50 to-purple-600/50' },
   { label: 'UX Strategy', x: '70%', y: '20%', delay: 0.2, gradient: 'from-cyan-500/30 to-blue-600/30', hoverGradient: 'from-cyan-500/50 to-blue-600/50' },
-  { label: 'AI-Assisted Design', x: '20%', y: '65%', delay: 0.4, gradient: 'from-emerald-500/30 to-teal-600/30', hoverGradient: 'from-emerald-500/50 to-teal-600/50' },
-  { label: 'Prototyping & Interaction', x: '65%', y: '70%', delay: 0.6, gradient: 'from-rose-500/30 to-pink-600/30', hoverGradient: 'from-rose-500/50 to-pink-600/50' },
+  { label: 'AI Product Design', x: '20%', y: '65%', delay: 0.4, gradient: 'from-emerald-500/30 to-teal-600/30', hoverGradient: 'from-emerald-500/50 to-teal-600/50' },
+  { label: 'Human-AI UX', x: '65%', y: '70%', delay: 0.6, gradient: 'from-rose-500/30 to-pink-600/30', hoverGradient: 'from-rose-500/50 to-pink-600/50' },
   { label: 'User Research', x: '8%', y: '50%', delay: 0.8, gradient: 'from-amber-500/30 to-orange-600/30', hoverGradient: 'from-amber-500/50 to-orange-600/50' },
-  { label: 'Frontend Development', x: '82%', y: '50%', delay: 1, gradient: 'from-indigo-500/30 to-violet-600/30', hoverGradient: 'from-indigo-500/50 to-violet-600/50' },
+  { label: 'Design + Code', x: '82%', y: '50%', delay: 1, gradient: 'from-indigo-500/30 to-violet-600/30', hoverGradient: 'from-indigo-500/50 to-violet-600/50' },
 ];
 
 // Projects data
