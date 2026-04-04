@@ -486,7 +486,7 @@ function HeroSection() {
           transition={{ duration: 0.8, delay: 0.7 }}
           className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
         >
-          Creating intuitive products that connect people and technology through thoughtful, human-centered design.
+          Designing intuitive products at the intersection of UX, AI, and engineering.
         </motion.p>
 
         {/* Mobile skills display */}
