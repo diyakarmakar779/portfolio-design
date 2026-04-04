@@ -749,8 +749,9 @@ export default function App() {
     <CustomCursor />
       <Navigation />
       <HeroSection />
+    <WorkSection />
       <AboutSection />
-      <WorkSection />
+      
       <ContactSection />
       <Footer />
     </main>
