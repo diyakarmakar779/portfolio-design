@@ -255,12 +255,12 @@ function ProjectModal({ project, isOpen, onClose }) {
                     <div>
                       <span className="block text-foreground font-medium">Role</span>
                       {project.role}
-                    </div>
-                    <div>
-                      <span className="block text-foreground font-medium">Duration</span>
-                      {project.duration}
-                    </div>
-                  </div>
+                  //   </div>
+                  //   // <div>
+                  //   //   <span className="block text-foreground font-medium">Duration</span>
+                  //   //   {project.duration}
+                  //   // </div>
+                  // </div>
 
                   <div className="prose prose-invert max-w-none">
                     <p className="text-lg text-muted-foreground leading-relaxed">
@@ -270,10 +270,10 @@ function ProjectModal({ project, isOpen, onClose }) {
 
                   <div className="mt-10 pt-8 border-t border-border/50">
                     <a
-                      href="#"
+                      href="https://www.figma.com/design/UpFyn4ifRVSWnVH0WKpHEd/Habitual-Personal-Project-?node-id=0-1&p=f&t=AaE6RDRT2av6ASG9-0"
                       className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-foreground text-background font-medium hover:bg-foreground/90 transition-colors"
                     >
-                      View Case Study
+                     Open in Figma
                       <ArrowUpRight className="w-4 h-4" />
                     </a>
                   </div>
