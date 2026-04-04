@@ -469,15 +469,41 @@ function HeroSection() {
           </span>
         </motion.div>
 
+        const words = ['effortless', 'intelligent', 'adaptive', 'human'];
+        const [currentWord, setCurrentWord] = useState(0);
+
+        useEffect(() => {
+  const interval = setInterval(() => {
+    setCurrentWord((prev) => (prev + 1) % words.length);
+  }, 2000); // change every 2s
+
+  return () => clearInterval(interval);
+}, []);
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5 }}
           className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-8 leading-[1.1]"
         >
-          <span className="text-gradient">I design meaningful</span>
+         <span className="text-gradient">
+  Designing products that feel{' '}
+  <span className="relative inline-block min-w-[180px]">
+    <AnimatePresence mode="wait">
+      <motion.span
+        key={currentWord}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -10 }}
+        transition={{ duration: 0.4 }}
+        className="absolute left-0"
+      >
+        {words[currentWord]}
+      </motion.span>
+    </AnimatePresence>
+  </span>
+</span>
           <br />
-          <span className="text-foreground">digital experiences.</span>
+          <span className="text-foreground">powered by behavior, shaped by AI, and built to ship.</span>
         </motion.h1>
 
         <motion.p
@@ -486,7 +512,7 @@ function HeroSection() {
           transition={{ duration: 0.8, delay: 0.7 }}
           className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
         >
-          Designing intuitive products at the intersection of UX, AI, and engineering.
+          Product designer with an engineering mindset. I craft intuitive, scalable experiences by combining UX, AI workflows, and real-world execution.
         </motion.p>
 
         {/* Mobile skills display */}
