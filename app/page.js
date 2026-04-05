@@ -583,7 +583,7 @@ function HeroSection() {
 <span className="text-foreground">
   high-impact digital products
 </span>
-    <motion.h1>
+</motion.h1>
 <motion.div
   initial={{ opacity: 0, y: 20 }}
   animate={{ opacity: 1, y: 0 }}
