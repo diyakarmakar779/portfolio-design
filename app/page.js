@@ -471,7 +471,7 @@ function Navigation() {
               rel="noopener noreferrer"
               className="ml-2 px-4 py-2 rounded-full bg-foreground text-background text-sm font-medium hover:bg-foreground/90"
             >
-              Schedule →
+              Schedule a call
             </a>
           </div>
 
@@ -533,7 +533,7 @@ function Navigation() {
         target="_blank"
         className="px-6 py-4 rounded-full bg-foreground text-background text-center text-lg font-medium"
       >
-        Schedule a Call
+        Schedule a call
       </a>
     </motion.div>
   )}
@@ -592,26 +592,26 @@ function HeroSection() {
 >
   I help startups turn ideas into scalable products — combining UX, AI workflows, and rapid execution.
 </motion.p>
-<motion.div
-  initial={{ opacity: 0 }}
-  animate={{ opacity: 1 }}
-  transition={{ delay: 0.9 }}
-  className="mt-6 flex flex-wrap justify-center items-center gap-2 text-sm text-muted-foreground"
->
-  <span>Startups</span>
-  <span className="opacity-40">•</span>
-  <span>Product teams</span>
-  <span className="opacity-40">•</span>
-  <span>Growing companies</span>
+// <motion.div
+//   initial={{ opacity: 0 }}
+//   animate={{ opacity: 1 }}
+//   transition={{ delay: 0.9 }}
+//   className="mt-6 flex flex-wrap justify-center items-center gap-2 text-sm text-muted-foreground"
+// >
+//   <span>Startups</span>
+//   <span className="opacity-40">•</span>
+//   <span>Product teams</span>
+//   <span className="opacity-40">•</span>
+//   <span>Growing companies</span>
 
-  <span className="mx-2 opacity-30">|</span>
+//   <span className="mx-2 opacity-30">|</span>
 
-  <span>UX</span>
-  <span className="opacity-40">•</span>
-  <span>AI</span>
-  <span className="opacity-40">•</span>
-  <span>Scalable products</span>
-</motion.div>
+//   <span>UX</span>
+//   <span className="opacity-40">•</span>
+//   <span>AI</span>
+//   <span className="opacity-40">•</span>
+//   <span>Scalable products</span>
+// </motion.div>
 
 {/* Proof */}
 <motion.div
