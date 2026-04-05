@@ -596,19 +596,31 @@ function HeroSection() {
   initial={{ opacity: 0 }}
   animate={{ opacity: 1 }}
   transition={{ delay: 0.9 }}
-  className="mt-4 flex flex-wrap justify-center items-center gap-3 text-sm text-muted-foreground"
+  className="mt-6 flex flex-wrap justify-center items-center gap-2 text-sm text-muted-foreground"
 >
-  <span>Early-stage startups</span>
+  <span>Startups</span>
   <span className="opacity-40">•</span>
-  <span>Founders</span>
+  <span>Product teams</span>
   <span className="opacity-40">•</span>
-  <span>AI-first teams</span>
+  <span>Growing companies</span>
 
-  <span className="mx-2 hidden md:inline opacity-30">|</span>
+  <span className="mx-2 opacity-30">|</span>
 
-  <span className="text-foreground font-medium">
-    🏆 AIR 1 • 4+ yrs • 10+ products
-  </span>
+  <span>UX</span>
+  <span className="opacity-40">•</span>
+  <span>AI</span>
+  <span className="opacity-40">•</span>
+  <span>Scalable products</span>
+</motion.div>
+
+{/* Proof */}
+<motion.div
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  transition={{ delay: 1.1 }}
+  className="mt-4 text-sm text-muted-foreground"
+>
+  4+ years experience • 10+ products shipped
 </motion.div>
 
         {/* Mobile skills display */}
