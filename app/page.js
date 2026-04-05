@@ -890,7 +890,7 @@ export default function App() {
       <HeroSection />
     <WorkSection />
       <AboutSection />
-      
+      <ProcessSection /> 
       <ContactSection />
       <Footer />
     </main>
