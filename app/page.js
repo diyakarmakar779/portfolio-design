@@ -584,30 +584,29 @@ function HeroSection() {
   high-impact digital products
 </span>
 </motion.h1>
-<motion.div
+    <motion.p
   initial={{ opacity: 0, y: 20 }}
   animate={{ opacity: 1, y: 0 }}
   transition={{ duration: 0.8, delay: 0.7 }}
-  className="mt-6 flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6 text-sm md:text-base text-muted-foreground"
+  className="mt-6 text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
 >
-  {/* Description */}
-  <span className="text-center md:text-left max-w-md">
-    I help startups turn ideas into scalable products — combining UX, AI workflows, and rapid execution.
-  </span>
+  I help startups turn ideas into scalable products — combining UX, AI workflows, and rapid execution.
+</motion.p>
+<motion.div
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  transition={{ delay: 0.9 }}
+  className="mt-4 flex flex-wrap justify-center items-center gap-3 text-sm text-muted-foreground"
+>
+  <span>Early-stage startups</span>
+  <span className="opacity-40">•</span>
+  <span>Founders</span>
+  <span className="opacity-40">•</span>
+  <span>AI-first teams</span>
 
-  {/* Divider */}
-  <span className="hidden md:block text-border">|</span>
+  <span className="mx-2 hidden md:inline opacity-30">|</span>
 
-  {/* Audience */}
-  <span className="text-center">
-    Early-stage startups • Founders • AI-first teams
-  </span>
-
-  {/* Divider */}
-  <span className="hidden md:block text-border">|</span>
-
-  {/* Proof */}
-  <span className="text-center">
+  <span className="text-foreground font-medium">
     🏆 AIR 1 • 4+ yrs • 10+ products
   </span>
 </motion.div>
