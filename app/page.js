@@ -37,7 +37,7 @@ const projects = [
   {
     id: 1,
     title: 'Habitual — Personalized Commerce',
-    description: 'Reducing decision fatigue through a personalized shopping experience driven by user behavior.',
+    description: 'Designed a personalized shopping experience to reduce drop-offs and improve product discovery',
     fullDescription: `Habitual is a concept eCommerce platform designed to rethink how people discover products in an age of overwhelming choice. Today’s users are constantly exposed to endless options, often leading to decision fatigue and time wasted searching for what actually fits their needs.
 
 This project explores how personalization can shift the experience from searching to discovering. By leveraging behavioral signals such as past purchases, browsing patterns, and user interests, Habitual delivers curated product recommendations that feel intuitive and relevant.
@@ -271,10 +271,21 @@ function ProjectModal({ project, isOpen, onClose }) {
                   </div>
 
                   <div className="prose prose-invert max-w-none">
-                    <p className="text-lg text-muted-foreground leading-relaxed">
-                      {project.fullDescription}
-                     
-                    </p>
+                    <div className="space-y-6">
+  <div>
+    <h3 className="text-sm font-medium text-muted-foreground mb-2">Problem</h3>
+    <p className="text-lg text-foreground">
+      Users faced decision fatigue due to overwhelming choices.
+    </p>
+  </div>
+
+  <div>
+    <h3 className="text-sm font-medium text-muted-foreground mb-2">Approach</h3>
+    <p className="text-lg text-muted-foreground leading-relaxed">
+      {project.fullDescription}
+    </p>
+  </div>
+</div>
                   </div>
                   <div className="mt-8 p-6 rounded-2xl border border-border/50 bg-secondary/30">
                     <span className="block text-sm font-medium text-muted-foreground mb-2">
@@ -566,12 +577,12 @@ function HeroSection() {
   className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-8 leading-[1.1]"
 >
   <span className="text-gradient">
-    I design meaningful
-  </span>
-  <br />
-  <span className="text-foreground">
-    digital experiences
-  </span>
+  I design & ship
+</span>
+<br />
+<span className="text-foreground">
+  high-impact digital products
+</span>
 </motion.h1>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -579,8 +590,28 @@ function HeroSection() {
           transition={{ duration: 0.8, delay: 0.7 }}
           className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
         >
-          Product designer with an engineering mindset. I craft intuitive, scalable experiences by combining UX, AI workflows, and real-world execution.
+          I help startups turn ideas into scalable products — combining UX, AI workflows, and rapid execution.
         </motion.p>
+<motion.p
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  transition={{ delay: 0.9 }}
+  className="text-sm text-muted-foreground mt-4"
+>
+  Working with early-stage startups, founders & AI-first teams
+</motion.p>
+<motion.div
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  transition={{ delay: 1 }}
+  className="flex flex-wrap justify-center gap-4 mt-6 text-sm text-muted-foreground"
+>
+  <span>🏆 AIR 1 — Design Challenge</span>
+  <span>•</span>
+  <span>4+ years experience</span>
+  <span>•</span>
+  <span>10+ products designed</span>
+</motion.div>
 
         {/* Mobile skills display */}
         <motion.div
@@ -737,6 +768,28 @@ function WorkSection() {
     </section>
   );
 }
+function ProcessSection() {
+  return (
+    <section className="py-32 px-6">
+      <div className="max-w-4xl mx-auto">
+        <span className="text-sm font-mono text-muted-foreground mb-6 block">
+          03 — How I Work
+        </span>
+
+        <h2 className="text-3xl md:text-4xl font-semibold mb-12">
+          Simple, fast, and outcome-driven
+        </h2>
+
+        <div className="space-y-8 text-lg text-muted-foreground">
+          <p>1. Understand your product, users, and goals</p>
+          <p>2. Define UX strategy aligned with business outcomes</p>
+          <p>3. Rapid design & iteration in Figma</p>
+          <p>4. Handoff or build with dev support</p>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 // Contact Section
 function ContactSection() {
@@ -760,14 +813,14 @@ function ContactSection() {
           variants={fadeInUp}
           className="text-4xl md:text-5xl lg:text-6xl font-bold mb-8"
         >
-          Let's work together
+          Let’s build something impactful
         </motion.h2>
 
         <motion.p
           variants={fadeInUp}
           className="text-xl text-muted-foreground mb-12 max-w-xl mx-auto"
         >
-          Have a project in mind? I'd love to hear about it. Let's create something meaningful together.
+          Have an idea or product in mind? Let’s turn it into something real. 
         </motion.p>
 
         <motion.div variants={fadeInUp} className="mb-16">
