@@ -583,34 +583,32 @@ function HeroSection() {
 <span className="text-foreground">
   high-impact digital products
 </span>
-</motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
-          className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
-        >
-          I help startups turn ideas into scalable products — combining UX, AI workflows, and rapid execution.
-        </motion.p>
-<motion.p
-  initial={{ opacity: 0 }}
-  animate={{ opacity: 1 }}
-  transition={{ delay: 0.9 }}
-  className="text-sm text-muted-foreground mt-4"
->
-  Working with early-stage startups, founders & AI-first teams
-</motion.p>
 <motion.div
-  initial={{ opacity: 0 }}
-  animate={{ opacity: 1 }}
-  transition={{ delay: 1 }}
-  className="flex flex-wrap justify-center gap-4 mt-6 text-sm text-muted-foreground"
+  initial={{ opacity: 0, y: 20 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.8, delay: 0.7 }}
+  className="mt-6 flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6 text-sm md:text-base text-muted-foreground"
 >
-  <span>🏆 AIR 1 — Design Challenge</span>
-  <span>•</span>
-  <span>4+ years experience</span>
-  <span>•</span>
-  <span>10+ products designed</span>
+  {/* Description */}
+  <span className="text-center md:text-left max-w-md">
+    I help startups turn ideas into scalable products — combining UX, AI workflows, and rapid execution.
+  </span>
+
+  {/* Divider */}
+  <span className="hidden md:block text-border">|</span>
+
+  {/* Audience */}
+  <span className="text-center">
+    Early-stage startups • Founders • AI-first teams
+  </span>
+
+  {/* Divider */}
+  <span className="hidden md:block text-border">|</span>
+
+  {/* Proof */}
+  <span className="text-center">
+    🏆 AIR 1 • 4+ yrs • 10+ products
+  </span>
 </motion.div>
 
         {/* Mobile skills display */}
