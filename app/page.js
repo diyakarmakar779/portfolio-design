@@ -590,28 +590,8 @@ function HeroSection() {
   transition={{ duration: 0.8, delay: 0.7 }}
   className="mt-6 text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
 >
-  I help startups turn ideas into scalable products — combining UX, AI workflows, and rapid execution.
+  I help startups turn ideas into scalable products, combining UX, AI workflows, and rapid execution.
 </motion.p>
-// <motion.div
-//   initial={{ opacity: 0 }}
-//   animate={{ opacity: 1 }}
-//   transition={{ delay: 0.9 }}
-//   className="mt-6 flex flex-wrap justify-center items-center gap-2 text-sm text-muted-foreground"
-// >
-//   <span>Startups</span>
-//   <span className="opacity-40">•</span>
-//   <span>Product teams</span>
-//   <span className="opacity-40">•</span>
-//   <span>Growing companies</span>
-
-//   <span className="mx-2 opacity-30">|</span>
-
-//   <span>UX</span>
-//   <span className="opacity-40">•</span>
-//   <span>AI</span>
-//   <span className="opacity-40">•</span>
-//   <span>Scalable products</span>
-// </motion.div>
 
 {/* Proof */}
 <motion.div
