@@ -158,7 +158,7 @@ const dribbbleShots = [
     id: 3,
     title: 'Job Portal',
      type: 'image',
-    src: '/projects/job-shot.png',
+    src: '/projects/job-shot.webp',
     link: 'https://dribbble.com/shots/17178415-Job-Portal-dark-mode'
   },
   {
@@ -170,10 +170,10 @@ const dribbbleShots = [
   },
   {
     id: 5,
-    title: 'Music Player - Apple\'s Dynamic Island',
-     type: 'video',
-    image: '/projects/music-shot.mp4',
-    link: 'https://dribbble.com/shots/22551573-Music-Player'
+    title: 'Social Share - Plant store App',
+     type: 'image',
+    image: '/projects/plant-shot.webp',
+    link: 'https://dribbble.com/shots/22550269-Social-Share'
   },
 ];
 
