@@ -1027,7 +1027,7 @@ function AboutSection() {
           variants={fadeInUp}
           className="text-sm font-mono text-muted-foreground mb-6 block"
         >
-          02 — About
+          03 — About
         </motion.span>
 
         <motion.h2
@@ -1130,7 +1130,7 @@ function ContactSection() {
           variants={fadeInUp}
           className="text-sm font-mono text-muted-foreground mb-6 block"
         >
-          03 — Contact
+          04 — Contact
         </motion.span>
 
         <motion.h2
