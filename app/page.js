@@ -44,15 +44,31 @@ This project explores how personalization can shift the experience from searchin
 
 The design focuses on creating a calm, frictionless experience removing clutter, simplifying decision-making, and guiding users toward meaningful choices without overwhelming them. Instead of forcing users to adapt to the platform, Habitual adapts to the user, making the experience feel effortless and human.
 
-The outcome is a more intentional shopping journey that prioritizes clarity, reduces cognitive load, and allows users to focus on what matters beyond the screen.`,
+The outcome is a more intentional shopping journey that prioritizes clarity, reduces cognitive load, and allows users to focus on what matters beyond the screen. 
+The system adapts in real-time based on user behavior, continuously refining recommendations to improve relevance.`,
     tags: ['Product Design', 'E-commerce', 'Personalization'],
     year: '2024',
-    'problem': 'Users faced decision fatigue due to overwhelming choices.',
+    'problem': 'Users experienced decision fatigue due to overwhelming product choices and lack of personalized guidance.',
     role: 'Product & UX Designer',
     impact: 'Reduced decision fatigue and improved product discovery through personalized recommendations.',
     color: 'from-purple-500/20 to-pink-500/20',
     figmaLink: 'https://www.figma.com/design/UpFyn4ifRVSWnVH0WKpHEd/Habitual-Personal-Project-?node-id=0-1&p=f&t=AaE6RDRT2av6ASG9-0',
     image: '/projects/habitual.png',
+  images: {
+  wireframes: {
+    src: '/projects/habitual-wireframes.png',
+    caption: 'Explored multiple layout directions to simplify product discovery and reduce decision fatigue.'
+  },
+  designSystem: {
+    src: '/projects/habitual-design-system.png',
+    caption: 'Built a clean, scalable design system focused on consistency and minimal cognitive load.'
+  },
+  finalUI: {
+    src: '/projects/habitual-ui.png',
+    caption: 'Designed a personalized interface that adapts to user behavior, enabling effortless product discovery.'
+  }
+}
+}
   },
 
 
@@ -76,10 +92,60 @@ This project was recognized with AIR 1 in a Visual Design Hiring Challenge, high
     highlight: '🏆 AIR 1 — Visual Design Hiring Challenge',
     figmaLink: 'https://www.figma.com/design/DF3XrZGD4CV3EYDsBiotwD/Fit-Greens-Deli?node-id=619-87&t=NBEFVpzDyWaBK90U-1',
     image: '/projects/deli-Cover.png',
+    images: {
+  designSystem: {
+    src: '/projects/deli-logo.png',
+    caption: 'Created a fresh and minimal visual identity aligned with the brand’s focus on healthy, clean eating.'
+  },
+  finalUI: {
+    src: '/projects/deli-ui.png',
+    caption: 'Designed a simple and intuitive ordering flow to reduce friction and make healthy choices feel effortless.'
+  }
+}
+}
   },
 
   {
-    id: 3,
+  id: 3,
+  type: 'case-study', // ⭐ important (we’ll use this)
+  color: 'from-blue-500/20 to-cyan-500/20', 
+  title: 'AquaFix — Service Engineer Experience',
+  tagline: 'Enhancing field operations through better UX',
+
+  year: '2023',
+  role: 'UX Designer',
+  'image': '/projects/case-cover.png',
+  tags: ['Enterprise UX', 'Field Ops', 'Service Design'],
+
+  problem: 'Service engineers faced inefficient workflows due to unclear task flows, poor scheduling, and lack of real-time visibility during field operations.',
+
+  research: {
+    market: 'Existing field service tools prioritize tracking over usability, often resulting in complex and inefficient workflows.',
+    user: 'Service engineers reported delays in job execution, difficulty managing spare parts, and lack of clear communication with customers.'
+  },
+
+  insights: [
+    'Inefficient job assignment and scheduling slowed down operations',
+    'Poor visibility of spare parts inventory created delays',
+    'Lack of seamless communication with customers',
+    'No real-time location support for efficient routing'
+  ],
+
+  solution: 'An intuitive, mobile-first app designed to streamline field workflows — enabling efficient job management, inventory tracking, customer communication, and real-time routing.',
+
+  designDecisions: [
+    'Simplified task flows to reduce cognitive load',
+    'Introduced clear job states and progress tracking',
+    'Designed mobile-first for real-world field usage',
+    'Reduced steps in critical workflows'
+  ],
+
+  'caseImage': '/projects/aqua.png',
+
+  impact: 'Improved task completion speed, reduced confusion during field operations, and enhanced overall efficiency for service engineers.'
+},
+  {
+    id: 4,
     title: 'EleganceTime — Luxury Watch Store',
     description: 'Crafting a premium e-commerce experience for high-end timepieces.',
     fullDescription: `EleganceTime is a luxury eCommerce platform designed to showcase and sell high-end watches through an immersive digital experience. The challenge was to balance aesthetics with usability while handling complex product exploration.
@@ -97,44 +163,12 @@ The result is a refined shopping experience that blends elegance, clarity, and f
     color: 'from-amber-500/20 to-orange-500/20',
     figmaLink: 'https://www.figma.com/file/QtN4yzDGeE0Kec9mkGSfPd/E-Commerce-Watch-Store?type=design&node-id=1%3A2&mode=design&t=fwVIRULq5bV2lyxN-1',
     image: '/projects/watch.png',
+    images: {
+  finalUI: {
+    src: '/projects/elegance-ui.png',
+    caption: 'Designed a premium browsing experience with rich visuals and intuitive navigation to build trust and simplify exploration of high-value products.'
+  }
   },
-  {
-  id: 4,
-  type: 'case-study', // ⭐ important (we’ll use this)
-  
-  title: 'AquaFix — Service Engineer Experience',
-  tagline: 'Enhancing field operations through better UX',
-
-  year: '2024',
-  role: 'UX Designer',
-  'image': '/projects/case-cover.png',
-  tags: ['Enterprise UX', 'Field Ops', 'Service Design'],
-
-  problem: 'Service engineers struggled with inefficient workflows, unclear task flows, and lack of real-time updates.',
-
-  research: {
-    market: 'Field service tools often prioritize tracking over usability...',
-    user: 'Engineers reported delays, confusion in task steps, and poor visibility...'
-  },
-
-  insights: [
-    'Too many steps in critical flows',
-    'Lack of real-time clarity',
-    'High cognitive load during field work'
-  ],
-
-  solution: 'Redesigned task flows to be faster, clearer, and mobile-first for real-world usage.',
-
-  designDecisions: [
-    'Simplified task screens',
-    'Introduced clear progress states',
-    'Reduced steps in critical flows'
-  ],
-
-  'caseImage': '/projects/aqua.png',
-
-  impact: 'Improved task completion speed and reduced confusion in field workflows.'
-}
 //     {
 //     id: 4,
 //     title: 'Fluid — Mental Health Support',
@@ -326,6 +360,32 @@ function ProjectModal({ project, isOpen, onClose }) {
     </p>
   </div>
 </div>
+                      <div className="space-y-12 mt-10">
+
+ {project.images?.wireframes && (
+  <div>
+    <h3>Wireframes</h3>
+    <img src={project.images.wireframes.src} alt="Wireframes" />
+    <p>{project.images.wireframes.caption}</p>
+  </div>
+)}
+
+{project.images?.designSystem && (
+  <div>
+    <h3>Design System</h3>
+    <img src={project.images.designSystem.src} alt="Design system" />
+    <p>{project.images.designSystem.caption}</p>
+  </div>
+)}
+
+{project.images?.finalUI && (
+  <div>
+    <h3>Final UI</h3>
+    <img src={project.images.finalUI.src} alt="Final UI" />
+    <p>{project.images.finalUI.caption}</p>
+  </div>
+)}
+</div>
                   </div>
                   <div className="mt-8 p-6 rounded-2xl border border-border/50 bg-secondary/30">
                     <span className="block text-sm font-medium text-muted-foreground mb-2">
@@ -404,16 +464,6 @@ function CaseStudyModal({ project, isOpen, onClose }) {
       {project.tagline}
     </p>
   </div>
-{/* COVER IMAGE */}
-{project.image && (
-  <div className="rounded-2xl overflow-hidden border border-border/50">
-    <img
-      src={project.image}
-      alt={`${project.title} cover`}
-      className="w-full h-auto object-cover"
-    />
-  </div>
-)}
 
   {/* META */}
   <div className="flex gap-10 text-sm text-muted-foreground">
@@ -477,6 +527,9 @@ function CaseStudyModal({ project, isOpen, onClose }) {
   {/* SCREENS */}
   <section>
     <h3 className="text-sm text-muted-foreground mb-4">06 — UI Screens</h3>
+<p className="text-muted-foreground mb-4">
+  Designed for quick scanning and minimal interaction time in field conditions.
+</p>
      {project.caseImage && (
     <div className="rounded-2xl overflow-hidden border border-border/50">
       <img
