@@ -47,6 +47,7 @@ The design focuses on creating a calm, frictionless experience removing clutter,
 The outcome is a more intentional shopping journey that prioritizes clarity, reduces cognitive load, and allows users to focus on what matters beyond the screen.`,
     tags: ['Product Design', 'E-commerce', 'Personalization'],
     year: '2024',
+    'problem': 'Users faced decision fatigue due to overwhelming choices.',
     role: 'Product & UX Designer',
     impact: 'Reduced decision fatigue and improved product discovery through personalized recommendations.',
     color: 'from-purple-500/20 to-pink-500/20',
@@ -68,6 +69,7 @@ The experience was designed to feel light, natural, and satisfying, mirroring th
 This project was recognized with AIR 1 in a Visual Design Hiring Challenge, highlighting excellence in both aesthetics and usability.`,
     tags: ['Product Design', 'Food Tech', 'Visual Design', 'Brand Indentity Design'],
     year: '2023',
+    'problem': 'Users faced friction in discovering and ordering meals due to a cluttered interface and lack of clear, intuitive flow.',
     role: 'Product Designer',
     impact: 'Delivered a refined user experience that improved usability and elevated brand perception.',
     color: 'from-green-500/20 to-lime-500/20',
@@ -89,12 +91,54 @@ Special attention was given to trust and security, ensuring users feel confident
 The result is a refined shopping experience that blends elegance, clarity, and functionality.`,
     tags: ['E-commerce', 'Product Design', 'UX/UI'],
     year: '2023',
+    'problem': 'Users struggled to confidently explore and purchase high-value watches due to overwhelming options and lack of clear product guidance.',
     role: 'Product Designer',
     impact: 'Created a premium, intuitive shopping experience that enhances trust and product exploration.',
     color: 'from-amber-500/20 to-orange-500/20',
     figmaLink: 'https://www.figma.com/file/QtN4yzDGeE0Kec9mkGSfPd/E-Commerce-Watch-Store?type=design&node-id=1%3A2&mode=design&t=fwVIRULq5bV2lyxN-1',
     image: '/projects/watch.png',
   },
+  {
+  id: 4,
+  type: 'case-study', // ⭐ important (we’ll use this)
+  
+  title: 'AquaFix — Service Engineer Experience',
+  tagline: 'Enhancing field operations through better UX',
+
+  year: '2024',
+  role: 'UX Designer',
+
+  tags: ['Enterprise UX', 'Field Ops', 'Service Design'],
+
+  problem: 'Service engineers struggled with inefficient workflows, unclear task flows, and lack of real-time updates.',
+
+  research: {
+    market: 'Field service tools often prioritize tracking over usability...',
+    user: 'Engineers reported delays, confusion in task steps, and poor visibility...'
+  },
+
+  insights: [
+    'Too many steps in critical flows',
+    'Lack of real-time clarity',
+    'High cognitive load during field work'
+  ],
+
+  solution: 'Redesigned task flows to be faster, clearer, and mobile-first for real-world usage.',
+
+  designDecisions: [
+    'Simplified task screens',
+    'Introduced clear progress states',
+    'Reduced steps in critical flows'
+  ],
+
+  screens: [
+    '/projects/aqua-1.png',
+    '/projects/aqua-2.png',
+    '/projects/aqua-3.png'
+  ],
+
+  impact: 'Improved task completion speed and reduced confusion in field workflows.'
+}
 //     {
 //     id: 4,
 //     title: 'Fluid — Mental Health Support',
@@ -275,7 +319,7 @@ function ProjectModal({ project, isOpen, onClose }) {
   <div>
     <h3 className="text-sm font-medium text-muted-foreground mb-2">Problem</h3>
     <p className="text-lg text-foreground">
-      Users faced decision fatigue due to overwhelming choices.
+                    {project.problem}
     </p>
   </div>
 
@@ -316,7 +360,137 @@ function ProjectModal({ project, isOpen, onClose }) {
     </AnimatePresence>
   );
 }
+// case study modal
+function CaseStudyModal({ project, isOpen, onClose }) {
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isOpen]);
 
+  if (!project) return null;
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <>
+          {/* Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50"
+            onClick={onClose}
+          />
+          
+          {/* Modal */}
+          <motion.div
+            initial={{ opacity: 0, y: 50, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 50, scale: 0.95 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-4 md:inset-10 lg:inset-20 bg-card border border-border rounded-3xl z-50 overflow-hidden"
+          >
+            <div className="p-6 md:p-10 lg:p-16 space-y-16">
+
+  {/* HERO */}
+  <div>
+    <h2 className="text-4xl md:text-5xl font-bold mb-4">
+      {project.title}
+    </h2>
+    <p className="text-lg text-muted-foreground">
+      {project.tagline}
+    </p>
+  </div>
+
+  {/* META */}
+  <div className="flex gap-10 text-sm text-muted-foreground">
+    <div>
+      <span className="block text-foreground font-medium">Year</span>
+      {project.year}
+    </div>
+    <div>
+      <span className="block text-foreground font-medium">Role</span>
+      {project.role}
+    </div>
+  </div>
+
+  {/* PROBLEM */}
+  <section>
+    <h3 className="text-sm text-muted-foreground mb-2">01 — Problem</h3>
+    <p className="text-lg">{project.problem}</p>
+  </section>
+
+  {/* RESEARCH */}
+  <section>
+    <h3 className="text-sm text-muted-foreground mb-4">02 — Research</h3>
+    <div className="grid md:grid-cols-2 gap-6">
+      <div className="p-4 border rounded-xl">
+        <p className="text-xs mb-2">Market</p>
+        <p className="text-sm">{project.research?.market}</p>
+      </div>
+      <div className="p-4 border rounded-xl">
+        <p className="text-xs mb-2">User</p>
+        <p className="text-sm">{project.research?.user}</p>
+      </div>
+    </div>
+  </section>
+
+  {/* INSIGHTS */}
+  <section>
+    <h3 className="text-sm text-muted-foreground mb-2">03 — Insights</h3>
+    <ul className="list-disc pl-5 space-y-2">
+      {project.insights?.map((i, idx) => (
+        <li key={idx}>{i}</li>
+      ))}
+    </ul>
+  </section>
+
+  {/* SOLUTION */}
+  <section>
+    <h3 className="text-sm text-muted-foreground mb-2">04 — Solution</h3>
+    <p>{project.solution}</p>
+  </section>
+
+  {/* DESIGN */}
+  <section>
+    <h3 className="text-sm text-muted-foreground mb-2">05 — Design Decisions</h3>
+    <ul className="list-disc pl-5 space-y-2">
+      {project.designDecisions?.map((d, i) => (
+        <li key={i}>{d}</li>
+      ))}
+    </ul>
+  </section>
+
+  {/* SCREENS */}
+  <section>
+    <h3 className="text-sm text-muted-foreground mb-4">06 — UI Screens</h3>
+    <div className="grid md:grid-cols-2 gap-4">
+      {project.screens?.map((img, i) => (
+        <img key={i} src={img} className="rounded-xl border" />
+      ))}
+    </div>
+  </section>
+
+  {/* IMPACT */}
+  <section>
+    <h3 className="text-sm text-muted-foreground mb-2">07 — Impact</h3>
+    <p className="text-lg">{project.impact}</p>
+  </section>
+
+</div>
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>
+  );
+}
 // Stacking Project Card Component
 function StackingProjectCard({ project, index, totalProjects }) {
   const [isHovered, setIsHovered] = useState(false);
@@ -415,11 +589,19 @@ function StackingProjectCard({ project, index, totalProjects }) {
         </div>
       </motion.div>
 
-      <ProjectModal 
-        project={project} 
-        isOpen={isModalOpen} 
-        onClose={() => setIsModalOpen(false)} 
-      />
+     {project.type === 'case-study' ? (
+  <CaseStudyModal
+    project={project}
+    isOpen={isModalOpen}
+    onClose={() => setIsModalOpen(false)}
+  />
+) : (
+  <ProjectModal
+    project={project}
+    isOpen={isModalOpen}
+    onClose={() => setIsModalOpen(false)}
+  />
+)}
     </>
   );
 }
