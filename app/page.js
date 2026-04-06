@@ -62,31 +62,6 @@ const projects = [
   },
   {
     id: 2,
-    title: 'Fit Greens Deli — Experience Redesign',
-    description: 'Enhancing a healthy food ordering experience with a focus on simplicity and delight.',
-    fullDescription: `Fit Greens Deli is a health-focused food brand centered around fresh, vegan meals. This project was recognized with AIR 1 in a Visual Design Hiring Challenge.`,
-    tags: ['Product Design', 'Food Tech', 'Visual Design', 'Brand Identity Design'],
-    year: '2023',
-    problem: 'Users faced friction in discovering and ordering meals due to a cluttered interface and lack of clear, intuitive flow.',
-    role: 'Product Designer',
-    impact: 'Delivered a refined user experience that improved usability and elevated brand perception.',
-    color: 'from-green-500/20 to-lime-500/20',
-    highlight: '🏆 AIR 1 — Visual Design Hiring Challenge',
-    figmaLink: 'https://www.figma.com/design/DF3XrZGD4CV3EYDsBiotwD/Fit-Greens-Deli?node-id=619-87&t=NBEFVpzDyWaBK90U-1',
-    image: '/projects/deli-Cover.png',
-    images: {
-      designSystem: {
-        src: '/projects/deli-logo.png',
-        caption: 'Created a fresh and minimal visual identity aligned with the brand’s focus on healthy, clean eating.'
-      },
-      finalUI: {
-        src: '/projects/deli-ui.png',
-        caption: 'Designed a simple and intuitive ordering flow to reduce friction and make healthy choices feel effortless.'
-      }
-    }
-  },
-  {
-    id: 3,
     type: 'case-study',
     title: 'AquaFix — Service Engineer Experience',
     tagline: 'Enhancing field operations through better UX',
@@ -116,6 +91,32 @@ const projects = [
     caseImage: '/projects/aqua.png',
     impact: 'Improved task completion speed, reduced confusion during field operations, and enhanced overall efficiency for service engineers.'
   },
+  {
+    id: 3,
+    title: 'Fit Greens Deli — Experience Redesign',
+    description: 'Enhancing a healthy food ordering experience with a focus on simplicity and delight.',
+    fullDescription: `Fit Greens Deli is a health-focused food brand centered around fresh, vegan meals. This project was recognized with AIR 1 in a Visual Design Hiring Challenge.`,
+    tags: ['Product Design', 'Food Tech', 'Visual Design', 'Brand Identity Design'],
+    year: '2023',
+    problem: 'Users faced friction in discovering and ordering meals due to a cluttered interface and lack of clear, intuitive flow.',
+    role: 'Product Designer',
+    impact: 'Delivered a refined user experience that improved usability and elevated brand perception.',
+    color: 'from-green-500/20 to-lime-500/20',
+    highlight: '🏆 AIR 1 — Visual Design Hiring Challenge',
+    figmaLink: 'https://www.figma.com/design/DF3XrZGD4CV3EYDsBiotwD/Fit-Greens-Deli?node-id=619-87&t=NBEFVpzDyWaBK90U-1',
+    image: '/projects/deli-Cover.png',
+    images: {
+      designSystem: {
+        src: '/projects/deli-logo.png',
+        caption: 'Created a fresh and minimal visual identity aligned with the brand’s focus on healthy, clean eating.'
+      },
+      finalUI: {
+        src: '/projects/deli-ui.png',
+        caption: 'Designed a simple and intuitive ordering flow to reduce friction and make healthy choices feel effortless.'
+      }
+    }
+  },
+  
   {
     id: 4,
     title: 'EleganceTime — Luxury Watch Store',
