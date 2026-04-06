@@ -144,35 +144,35 @@ const dribbbleShots = [
     id: 1,
     title: 'Habitual',
     type: 'image',
-    src: '/dribbble/habitual-shot.webp',
+    src: '/projects/habitual-shot.webp',
     link: 'https://dribbble.com/shots/22541351-Habitual-An-E-commerce-Shop'
   },
   {
     id: 2,
     title: 'Settings Page',
      type: 'image',
-    src: '/dribbble/settings-shot.webp',
+    src: '/projects/settings-shot.webp',
     link: 'https://dribbble.com/shots/22576471-Settings-Page'
   },
   {
     id: 3,
     title: 'Job Portal',
      type: 'image',
-    src: '/dribbble/job-shot.png',
-    link: 'https://dribbble.com/Diya_Karmakar'
+    src: '/projects/job-shot.png',
+    link: 'https://dribbble.com/shots/17178415-Job-Portal-dark-mode'
   },
   {
     id: 4,
     title: 'Direct Message',
      type: 'image',
-    src: '/dribbble/direct-message-shot.webp',
+    src: '/projects/direct-message-shot.webp',
     link: 'https://dribbble.com/shots/22627337-Direct-Message'
   },
   {
     id: 5,
     title: 'Music Player - Apple\'s Dynamic Island',
      type: 'video',
-    image: '/dribbble/music-shot.mp4',
+    image: '/projects/music-shot.mp4',
     link: 'https://dribbble.com/shots/22551573-Music-Player'
   },
 ];
