@@ -178,44 +178,51 @@ const dribbbleShots = [
 ];
 
 function DribbbleCard({ shot }) {
+  const [mediaError, setMediaError] = useState(false);
+
   return (
     <a
       href={shot.link}
       target="_blank"
       rel="noopener noreferrer"
-      className="group shrink-0 w-[280px] md:w-[340px]"
+      className="group shrink-0 w-[320px] md:w-[420px] lg:w-[460px]"
     >
       <motion.div
         whileHover={{ y: -6, scale: 1.02 }}
         transition={{ duration: 0.25 }}
         className="rounded-3xl overflow-hidden border border-border/50 bg-card"
       >
-        <div className="aspect-[4/5] overflow-hidden bg-secondary/20 relative">
-          {shot.type === 'video' ? (
-            <video
-              src={shot.src}
-              poster={shot.poster || undefined}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              className="w-full h-full object-cover"
-            >
-              Your browser does not support the video tag.
-            </video>
+        <div className="aspect-[16/9] overflow-hidden bg-secondary/20 relative">
+          {!mediaError ? (
+            shot.type === 'video' ? (
+              <video
+                src={shot.src}
+                poster={shot.poster || undefined}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-cover"
+                onError={() => setMediaError(true)}
+              >
+                Your browser does not support the video tag.
+              </video>
+            ) : (
+              <img
+                src={shot.src}
+                alt={shot.title}
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                onError={() => setMediaError(true)}
+              />
+            )
           ) : (
-            <img
-              src={shot.src}
-              alt={shot.title}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-              }}
-            />
+            <div className="w-full h-full flex items-center justify-center text-sm text-muted-foreground">
+              Preview unavailable
+            </div>
           )}
 
-          {shot.type === 'video' && (
+          {shot.type === 'video' && !mediaError && (
             <div className="absolute top-3 left-3 px-2 py-1 rounded-full bg-black/60 text-white text-[11px] font-medium">
               Video
             </div>
