@@ -139,6 +139,99 @@ const projects = [
   }
 ];
 
+const dribbbleShots = [
+  {
+    id: 1,
+    title: 'Habitual',
+    type: 'image',
+    src: '/dribbble/habitual-shot.webp',
+    link: 'https://dribbble.com/shots/22541351-Habitual-An-E-commerce-Shop'
+  },
+  {
+    id: 2,
+    title: 'Settings Page',
+     type: 'image',
+    src: '/dribbble/settings-shot.webp',
+    link: 'https://dribbble.com/shots/22576471-Settings-Page'
+  },
+  {
+    id: 3,
+    title: 'Job Portal',
+     type: 'image',
+    src: '/dribbble/job-shot.png',
+    link: 'https://dribbble.com/Diya_Karmakar'
+  },
+  {
+    id: 4,
+    title: 'Direct Message',
+     type: 'image',
+    src: '/dribbble/direct-message-shot.webp',
+    link: 'https://dribbble.com/shots/22627337-Direct-Message'
+  },
+  {
+    id: 5,
+    title: 'Music Player - Apple\'s Dynamic Island',
+     type: 'video',
+    image: '/dribbble/music-shot.mp4',
+    link: 'https://dribbble.com/shots/22551573-Music-Player'
+  },
+];
+
+function DribbbleCard({ shot }) {
+  return (
+    <a
+      href={shot.link}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group shrink-0 w-[280px] md:w-[340px]"
+    >
+      <motion.div
+        whileHover={{ y: -6, scale: 1.02 }}
+        transition={{ duration: 0.25 }}
+        className="rounded-3xl overflow-hidden border border-border/50 bg-card"
+      >
+        <div className="aspect-[4/5] overflow-hidden bg-secondary/20 relative">
+          {shot.type === 'video' ? (
+            <video
+              src={shot.src}
+              poster={shot.poster || undefined}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              className="w-full h-full object-cover"
+            >
+              Your browser does not support the video tag.
+            </video>
+          ) : (
+            <img
+              src={shot.src}
+              alt={shot.title}
+              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
+            />
+          )}
+
+          {shot.type === 'video' && (
+            <div className="absolute top-3 left-3 px-2 py-1 rounded-full bg-black/60 text-white text-[11px] font-medium">
+              Video
+            </div>
+          )}
+        </div>
+
+        <div className="px-4 py-4">
+          <p className="text-sm text-foreground font-medium">
+            {shot.title}
+          </p>
+        </div>
+      </motion.div>
+    </a>
+  );
+}
+
 // Floating Skill Chip Component
 function FloatingChip({ label, x, y, delay, gradient }) {
   const [offset, setOffset] = useState({ x: 0, y: 0 });
@@ -244,7 +337,67 @@ function ProjectImageSection({ title, image }) {
     </section>
   );
 }
+function VisualExplorationsSection() {
+  const [isPaused, setIsPaused] = useState(false);
+  const duplicatedShots = [...dribbbleShots, ...dribbbleShots];
 
+  return (
+    <section className="py-32 overflow-hidden">
+      <div className="max-w-6xl mx-auto px-6 mb-10">
+        <motion.span
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-sm font-mono text-muted-foreground mb-6 block"
+        >
+          02 — Visual Explorations
+        </motion.span>
+
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-3xl md:text-4xl font-semibold"
+        >
+          A stream of interface explorations from Dribbble
+        </motion.h2>
+      </div>
+
+      <div
+        className="relative"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+      >
+        <motion.div
+          className="flex gap-6 w-max px-6"
+          animate={isPaused ? { x: undefined } : { x: ['0%', '-50%'] }}
+          transition={
+            isPaused
+              ? { duration: 0 }
+              : {
+                  x: {
+                    repeat: Infinity,
+                    repeatType: 'loop',
+                    duration: 28,
+                    ease: 'linear'
+                  }
+                }
+          }
+        >
+          {duplicatedShots.map((shot, index) => (
+            <DribbbleCard
+              key={`${shot.id}-${index}`}
+              shot={shot}
+            />
+          ))}
+        </motion.div>
+
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-background to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-background to-transparent z-10" />
+      </div>
+    </section>
+  );
+}
 // Project Modal Component
 function ProjectModal({ project, isOpen, onClose }) {
   useEffect(() => {
@@ -1060,6 +1213,7 @@ export default function App() {
       <Navigation />
       <HeroSection />
       <WorkSection />
+    <VisualExplorationsSection />
       <AboutSection />
       <ContactSection />
       <Footer />
