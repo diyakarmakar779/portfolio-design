@@ -107,7 +107,7 @@ The result is a refined shopping experience that blends elegance, clarity, and f
 
   year: '2024',
   role: 'UX Designer',
-
+  'image': '/projects/case-cover.png',
   tags: ['Enterprise UX', 'Field Ops', 'Service Design'],
 
   problem: 'Service engineers struggled with inefficient workflows, unclear task flows, and lack of real-time updates.',
@@ -131,11 +131,7 @@ The result is a refined shopping experience that blends elegance, clarity, and f
     'Reduced steps in critical flows'
   ],
 
-  screens: [
-    '/projects/aqua-1.png',
-    '/projects/aqua-2.png',
-    '/projects/aqua-3.png'
-  ],
+  'caseImage': '/projects/aqua.png',
 
   impact: 'Improved task completion speed and reduced confusion in field workflows.'
 }
@@ -395,9 +391,9 @@ function CaseStudyModal({ project, isOpen, onClose }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 50, scale: 0.95 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-4 md:inset-10 lg:inset-20 bg-card border border-border rounded-3xl z-50 overflow-hidden"
-          >
-            <div className="p-6 md:p-10 lg:p-16 space-y-16">
+           className="fixed inset-4 md:inset-10 lg:inset-20 bg-card border border-border rounded-3xl z-50 overflow-hidden"
+>
+  <div className="h-full overflow-y-auto p-6 md:p-10 lg:p-16 space-y-16">
 
   {/* HERO */}
   <div>
@@ -408,6 +404,16 @@ function CaseStudyModal({ project, isOpen, onClose }) {
       {project.tagline}
     </p>
   </div>
+{/* COVER IMAGE */}
+{project.image && (
+  <div className="rounded-2xl overflow-hidden border border-border/50">
+    <img
+      src={project.image}
+      alt={`${project.title} cover`}
+      className="w-full h-auto object-cover"
+    />
+  </div>
+)}
 
   {/* META */}
   <div className="flex gap-10 text-sm text-muted-foreground">
@@ -471,11 +477,15 @@ function CaseStudyModal({ project, isOpen, onClose }) {
   {/* SCREENS */}
   <section>
     <h3 className="text-sm text-muted-foreground mb-4">06 — UI Screens</h3>
-    <div className="grid md:grid-cols-2 gap-4">
-      {project.screens?.map((img, i) => (
-        <img key={i} src={img} className="rounded-xl border" />
-      ))}
+     {project.caseImage && (
+    <div className="rounded-2xl overflow-hidden border border-border/50">
+      <img
+        src={project.caseImage}
+        alt={`${project.title} screens`}
+        className="w-full h-auto object-cover"
+      />
     </div>
+  )}
   </section>
 
   {/* IMPACT */}
