@@ -172,7 +172,7 @@ const dribbbleShots = [
     id: 5,
     title: 'Social Share - Plant store App',
      type: 'image',
-    image: '/projects/plant-shot.webp',
+    src: '/projects/plant-shot.webp',
     link: 'https://dribbble.com/shots/22550269-Social-Share'
   },
 ];
