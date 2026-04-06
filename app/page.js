@@ -38,9 +38,7 @@ const projects = [
     id: 1,
     title: 'Habitual — Personalized Commerce',
     description: 'Designed a personalized shopping experience to reduce drop-offs and improve product discovery',
-    fullDescription: `Habitual is a concept eCommerce platform designed to rethink how people discover products in an age of overwhelming choice...
-
-The system adapts in real-time based on user behavior, continuously refining recommendations to improve relevance.`,
+    fullDescription: `Habitual is a concept eCommerce platform designed to rethink how people discover products in an age of overwhelming choice. The system adapts in real-time based on user behavior, continuously refining recommendations to improve relevance.`,
     tags: ['Product Design', 'E-commerce', 'Personalization'],
     year: '2024',
     problem: 'Users experienced decision fatigue due to overwhelming product choices and lack of personalized guidance.',
@@ -69,9 +67,7 @@ The system adapts in real-time based on user behavior, continuously refining rec
     id: 2,
     title: 'Fit Greens Deli — Experience Redesign',
     description: 'Enhancing a healthy food ordering experience with a focus on simplicity and delight.',
-    fullDescription: `Fit Greens Deli is a health-focused food brand centered around fresh, vegan meals...
-
-This project was recognized with AIR 1 in a Visual Design Hiring Challenge.`,
+    fullDescription: `Fit Greens Deli is a health-focused food brand centered around fresh, vegan meals. This project was recognized with AIR 1 in a Visual Design Hiring Challenge.`,
     tags: ['Product Design', 'Food Tech', 'Visual Design', 'Brand Identity Design'],
     year: '2023',
     problem: 'Users faced friction in discovering and ordering meals due to a cluttered interface and lack of clear, intuitive flow.',
@@ -136,9 +132,7 @@ This project was recognized with AIR 1 in a Visual Design Hiring Challenge.`,
     id: 4,
     title: 'EleganceTime — Luxury Watch Store',
     description: 'Crafting a premium e-commerce experience for high-end timepieces.',
-    fullDescription: `EleganceTime is a luxury eCommerce platform designed to showcase and sell high-end watches...
-
-The result is a refined shopping experience that blends elegance, clarity, and functionality.`,
+    fullDescription: `EleganceTime is a luxury eCommerce platform designed to showcase and sell high-end watches. The result is a refined shopping experience that blends elegance, clarity, and functionality.`,
     tags: ['E-commerce', 'Product Design', 'UX/UI'],
     year: '2023',
     problem: 'Users struggled to confidently explore and purchase high-value watches due to overwhelming options and lack of clear product guidance.',
@@ -337,9 +331,43 @@ function ProjectModal({ project, isOpen, onClose }) {
       className="w-full h-auto object-cover"
     />
   </div>
-
   <p className="text-sm text-muted-foreground max-w-2xl">
     {project.images?.wireframes?.caption}
+  </p>
+</div>
+    
+           <div className="space-y-4">
+  <h3 className="text-lg font-semibold text-foreground">
+    Design Systems
+  </h3>
+
+  <div className="rounded-2xl overflow-hidden border border-border/50">
+    <img
+      src={project.images?.designSystem?.src}
+      alt="Final Visuals"
+      className="w-full h-auto object-cover"
+    />
+  </div>
+          <p className="text-sm text-muted-foreground max-w-2xl">
+    {project.images?.designSystem?.caption}
+  </p>
+</div>
+
+        <div className="space-y-4">
+  <h3 className="text-lg font-semibold text-foreground">
+   
+  </h3>
+
+  <div className="rounded-2xl overflow-hidden border border-border/50">
+    <img
+      src={project.images?.finalUI?.src}
+      alt="Final Visuals"
+      className="w-full h-auto object-cover"
+    />
+  </div>
+
+  <p className="text-sm text-muted-foreground max-w-2xl">
+    {project.images?.finalUI?.caption}
   </p>
 </div>
                   </div>
