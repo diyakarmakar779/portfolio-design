@@ -38,54 +38,43 @@ const projects = [
     id: 1,
     title: 'Habitual — Personalized Commerce',
     description: 'Designed a personalized shopping experience to reduce drop-offs and improve product discovery',
-    fullDescription: `Habitual is a concept eCommerce platform designed to rethink how people discover products in an age of overwhelming choice. Today’s users are constantly exposed to endless options, often leading to decision fatigue and time wasted searching for what actually fits their needs.
+    fullDescription: `Habitual is a concept eCommerce platform designed to rethink how people discover products in an age of overwhelming choice...
 
-This project explores how personalization can shift the experience from searching to discovering. By leveraging behavioral signals such as past purchases, browsing patterns, and user interests, Habitual delivers curated product recommendations that feel intuitive and relevant.
-
-The design focuses on creating a calm, frictionless experience removing clutter, simplifying decision-making, and guiding users toward meaningful choices without overwhelming them. Instead of forcing users to adapt to the platform, Habitual adapts to the user, making the experience feel effortless and human.
-
-The outcome is a more intentional shopping journey that prioritizes clarity, reduces cognitive load, and allows users to focus on what matters beyond the screen. 
 The system adapts in real-time based on user behavior, continuously refining recommendations to improve relevance.`,
     tags: ['Product Design', 'E-commerce', 'Personalization'],
     year: '2024',
-    'problem': 'Users experienced decision fatigue due to overwhelming product choices and lack of personalized guidance.',
+    problem: 'Users experienced decision fatigue due to overwhelming product choices and lack of personalized guidance.',
     role: 'Product & UX Designer',
     impact: 'Reduced decision fatigue and improved product discovery through personalized recommendations.',
     color: 'from-purple-500/20 to-pink-500/20',
     figmaLink: 'https://www.figma.com/design/UpFyn4ifRVSWnVH0WKpHEd/Habitual-Personal-Project-?node-id=0-1&p=f&t=AaE6RDRT2av6ASG9-0',
     image: '/projects/habitual.png',
-  images: {
-  wireframes: {
-    src: '/projects/habitual-wireframes.png',
-    caption: 'Explored multiple layout directions to simplify product discovery and reduce decision fatigue.'
+    images: {
+      wireframes: {
+        src: '/projects/habitual-wireframes.png',
+        caption: 'Explored multiple layout directions to simplify product discovery and reduce decision fatigue.'
+      },
+      designSystem: {
+        src: '/projects/habitual-design-system.png',
+        caption: 'Built a clean, scalable design system focused on consistency and minimal cognitive load.'
+      },
+      finalUI: {
+        src: '/projects/habitual-ui.png',
+        caption: 'Designed a personalized interface that adapts to user behavior, enabling effortless product discovery.'
+      }
+    }
   },
-  designSystem: {
-    src: '/projects/habitual-design-system.png',
-    caption: 'Built a clean, scalable design system focused on consistency and minimal cognitive load.'
-  },
-  finalUI: {
-    src: '/projects/habitual-ui.png',
-    caption: 'Designed a personalized interface that adapts to user behavior, enabling effortless product discovery.'
-  }
-}
-}
-  },
-
 
   {
     id: 2,
     title: 'Fit Greens Deli — Experience Redesign',
     description: 'Enhancing a healthy food ordering experience with a focus on simplicity and delight.',
-    fullDescription: `Fit Greens Deli is a health-focused food brand centered around fresh, vegan meals. This project focused on redesigning the digital ordering experience to better reflect the brand’s values — simplicity, freshness, and quality.
+    fullDescription: `Fit Greens Deli is a health-focused food brand centered around fresh, vegan meals...
 
-The challenge was to create a seamless journey from discovery to delivery while maintaining a strong emotional connection with the brand. The solution introduced a clean, intuitive interface, improved navigation, and a more engaging ordering flow.
-
-The experience was designed to feel light, natural, and satisfying, mirroring the essence of the food itself. From browsing to checkout, every interaction reinforces clarity and ease.
-
-This project was recognized with AIR 1 in a Visual Design Hiring Challenge, highlighting excellence in both aesthetics and usability.`,
-    tags: ['Product Design', 'Food Tech', 'Visual Design', 'Brand Indentity Design'],
+This project was recognized with AIR 1 in a Visual Design Hiring Challenge.`,
+    tags: ['Product Design', 'Food Tech', 'Visual Design', 'Brand Identity Design'],
     year: '2023',
-    'problem': 'Users faced friction in discovering and ordering meals due to a cluttered interface and lack of clear, intuitive flow.',
+    problem: 'Users faced friction in discovering and ordering meals due to a cluttered interface and lack of clear, intuitive flow.',
     role: 'Product Designer',
     impact: 'Delivered a refined user experience that improved usability and elevated brand perception.',
     color: 'from-green-500/20 to-lime-500/20',
@@ -93,102 +82,78 @@ This project was recognized with AIR 1 in a Visual Design Hiring Challenge, high
     figmaLink: 'https://www.figma.com/design/DF3XrZGD4CV3EYDsBiotwD/Fit-Greens-Deli?node-id=619-87&t=NBEFVpzDyWaBK90U-1',
     image: '/projects/deli-Cover.png',
     images: {
-  designSystem: {
-    src: '/projects/deli-logo.png',
-    caption: 'Created a fresh and minimal visual identity aligned with the brand’s focus on healthy, clean eating.'
-  },
-  finalUI: {
-    src: '/projects/deli-ui.png',
-    caption: 'Designed a simple and intuitive ordering flow to reduce friction and make healthy choices feel effortless.'
-  }
-}
-}
+      designSystem: {
+        src: '/projects/deli-logo.png',
+        caption: 'Created a fresh and minimal visual identity aligned with the brand’s focus on healthy, clean eating.'
+      },
+      finalUI: {
+        src: '/projects/deli-ui.png',
+        caption: 'Designed a simple and intuitive ordering flow to reduce friction and make healthy choices feel effortless.'
+      }
+    }
   },
 
   {
-  id: 3,
-  type: 'case-study', // ⭐ important (we’ll use this)
-  color: 'from-blue-500/20 to-cyan-500/20', 
-  title: 'AquaFix — Service Engineer Experience',
-  tagline: 'Enhancing field operations through better UX',
+    id: 3,
+    type: 'case-study',
+    title: 'AquaFix — Service Engineer Experience',
+    tagline: 'Enhancing field operations through better UX',
+    year: '2023',
+    role: 'UX Designer',
+    image: '/projects/case-cover.png',
+    tags: ['Enterprise UX', 'Field Ops', 'Service Design'],
+    color: 'from-blue-500/20 to-cyan-500/20',
 
-  year: '2023',
-  role: 'UX Designer',
-  'image': '/projects/case-cover.png',
-  tags: ['Enterprise UX', 'Field Ops', 'Service Design'],
+    problem: 'Service engineers faced inefficient workflows due to unclear task flows, poor scheduling, and lack of real-time visibility during field operations.',
 
-  problem: 'Service engineers faced inefficient workflows due to unclear task flows, poor scheduling, and lack of real-time visibility during field operations.',
+    research: {
+      market: 'Existing field service tools prioritize tracking over usability, often resulting in complex and inefficient workflows.',
+      user: 'Service engineers reported delays in job execution, difficulty managing spare parts, and lack of clear communication with customers.'
+    },
 
-  research: {
-    market: 'Existing field service tools prioritize tracking over usability, often resulting in complex and inefficient workflows.',
-    user: 'Service engineers reported delays in job execution, difficulty managing spare parts, and lack of clear communication with customers.'
+    insights: [
+      'Inefficient job assignment and scheduling slowed down operations',
+      'Poor visibility of spare parts inventory created delays',
+      'Lack of seamless communication with customers',
+      'No real-time location support for efficient routing'
+    ],
+
+    solution: 'An intuitive, mobile-first app designed to streamline field workflows — enabling efficient job management, inventory tracking, customer communication, and real-time routing.',
+
+    designDecisions: [
+      'Simplified task flows to reduce cognitive load',
+      'Introduced clear job states and progress tracking',
+      'Designed mobile-first for real-world field usage',
+      'Reduced steps in critical workflows'
+    ],
+
+    caseImage: '/projects/aqua.png',
+
+    impact: 'Improved task completion speed, reduced confusion during field operations, and enhanced overall efficiency for service engineers.'
   },
 
-  insights: [
-    'Inefficient job assignment and scheduling slowed down operations',
-    'Poor visibility of spare parts inventory created delays',
-    'Lack of seamless communication with customers',
-    'No real-time location support for efficient routing'
-  ],
-
-  solution: 'An intuitive, mobile-first app designed to streamline field workflows — enabling efficient job management, inventory tracking, customer communication, and real-time routing.',
-
-  designDecisions: [
-    'Simplified task flows to reduce cognitive load',
-    'Introduced clear job states and progress tracking',
-    'Designed mobile-first for real-world field usage',
-    'Reduced steps in critical workflows'
-  ],
-
-  'caseImage': '/projects/aqua.png',
-
-  impact: 'Improved task completion speed, reduced confusion during field operations, and enhanced overall efficiency for service engineers.'
-},
   {
     id: 4,
     title: 'EleganceTime — Luxury Watch Store',
     description: 'Crafting a premium e-commerce experience for high-end timepieces.',
-    fullDescription: `EleganceTime is a luxury eCommerce platform designed to showcase and sell high-end watches through an immersive digital experience. The challenge was to balance aesthetics with usability while handling complex product exploration.
-
-The design focuses on rich visuals, detailed product storytelling, and intuitive navigation. Advanced filtering and categorization help users easily explore a diverse collection, while maintaining a premium feel throughout the journey.
-
-Special attention was given to trust and security, ensuring users feel confident when purchasing high-value items online. Performance and responsiveness were also optimized to deliver a seamless experience across devices.
+    fullDescription: `EleganceTime is a luxury eCommerce platform designed to showcase and sell high-end watches...
 
 The result is a refined shopping experience that blends elegance, clarity, and functionality.`,
     tags: ['E-commerce', 'Product Design', 'UX/UI'],
     year: '2023',
-    'problem': 'Users struggled to confidently explore and purchase high-value watches due to overwhelming options and lack of clear product guidance.',
+    problem: 'Users struggled to confidently explore and purchase high-value watches due to overwhelming options and lack of clear product guidance.',
     role: 'Product Designer',
     impact: 'Created a premium, intuitive shopping experience that enhances trust and product exploration.',
     color: 'from-amber-500/20 to-orange-500/20',
     figmaLink: 'https://www.figma.com/file/QtN4yzDGeE0Kec9mkGSfPd/E-Commerce-Watch-Store?type=design&node-id=1%3A2&mode=design&t=fwVIRULq5bV2lyxN-1',
     image: '/projects/watch.png',
     images: {
-  finalUI: {
-    src: '/projects/elegance-ui.png',
-    caption: 'Designed a premium browsing experience with rich visuals and intuitive navigation to build trust and simplify exploration of high-value products.'
+      finalUI: {
+        src: '/projects/elegance-ui.png',
+        caption: 'Designed a premium browsing experience with rich visuals and intuitive navigation to build trust and simplify exploration of high-value products.'
+      }
+    }
   }
-  },
-//     {
-//     id: 4,
-//     title: 'Fluid — Mental Health Support',
-//     description: 'Designing a safe, anonymous space for users to manage stress and connect during the pandemic.',
-//     fullDescription: `Fluid is a mental health platform designed to support users dealing with stress, anxiety, and isolation during the pandemic. The goal was to create a safe, accessible space where users could express themselves freely and seek support without fear of judgment.
-
-// The platform combines stress-reducing techniques with community-driven support. Users can share their thoughts anonymously, connect with others facing similar challenges, and access professional guidance when needed.
-
-// The design prioritizes emotional comfort — using calm visuals, minimal interfaces, and intuitive flows to reduce cognitive and emotional load. Every interaction is designed to feel safe, private, and supportive.
-
-// Fluid shifts the experience from passive consumption to active emotional support, helping users feel heard, understood, and less alone.`,
-//     tags: ['UX Design', 'Mental Health', 'Community'],
-//     year: '2022',
-//     role: 'UX Designer',
-//     impact: 'Created a safe, supportive digital environment that encourages emotional expression and connection.',
-//     color: 'from-blue-500/20 to-cyan-500/20',
-//     figmaLink: 'https://www.figma.com/file/pUqhGUloAghPb1661sng1b?embed_host=notion&kind=file&node-id=0%3A1&page-selector=0&viewer=1',
-//     image: '/projects/habitual.png',
-
-//   },
 ];
 
 // Floating Skill Chip Component
