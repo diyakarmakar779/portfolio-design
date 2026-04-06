@@ -325,31 +325,22 @@ function ProjectModal({ project, isOpen, onClose }) {
     </p>
   </div>
 </div>
-                      <div className="space-y-12 mt-10">
+                      <div className="space-y-4">
+  <h3 className="text-lg font-semibold text-foreground">
+    Wireframes
+  </h3>
 
- {project.images?.wireframes && (
-  <div>
-    <h3>Wireframes</h3>
-    <img src={project.images.wireframes.src} alt="Wireframes" />
-    <p>{project.images.wireframes.caption}</p>
+  <div className="rounded-2xl overflow-hidden border border-border/50">
+    <img
+      src={project.images?.wireframes?.src}
+      alt="Wireframes"
+      className="w-full h-auto object-cover"
+    />
   </div>
-)}
 
-{project.images?.designSystem && (
-  <div>
-    <h3>Design System</h3>
-    <img src={project.images.designSystem.src} alt="Design system" />
-    <p>{project.images.designSystem.caption}</p>
-  </div>
-)}
-
-{project.images?.finalUI && (
-  <div>
-    <h3>Final UI</h3>
-    <img src={project.images.finalUI.src} alt="Final UI" />
-    <p>{project.images.finalUI.caption}</p>
-  </div>
-)}
+  <p className="text-sm text-muted-foreground max-w-2xl">
+    {project.images?.wireframes?.caption}
+  </p>
 </div>
                   </div>
                   <div className="mt-8 p-6 rounded-2xl border border-border/50 bg-secondary/30">
@@ -368,7 +359,7 @@ function ProjectModal({ project, isOpen, onClose }) {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-foreground text-background font-medium hover:bg-foreground/90 transition-colors"
                       >
-                    Open in Figma
+                    Detailed case study
                     <ArrowUpRight className="w-4 h-4" />
                   </a>
                   </div>
