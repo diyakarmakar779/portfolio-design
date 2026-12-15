@@ -1,23 +1,34 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, X, Menu } from 'lucide-react';
+import CustomCursor from '../components/ui/CustomCursor';
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { ArrowUpRight, Linkedin, Dribbble, Github, ChevronDown, X, Twitter, Instagram, Menu } from 'lucide-react';
 
 // Animation variants
 const fadeInUp = {
-  initial: { opacity: 0, y: 16 },
+  initial: { opacity: 0, y: 30 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] }
+  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
 };
 
 const staggerContainer = {
   animate: {
     transition: {
-      staggerChildren: 0.06
+      staggerChildren: 0.1
     }
   }
 };
+
+// Skills data for floating chips with gradients
+const skills = [
+  { label: 'Product Design', x: '15%', y: '25%', delay: 0, gradient: 'from-violet-500/30 to-purple-600/30', hoverGradient: 'from-violet-500/50 to-purple-600/50' },
+  { label: 'UX Strategy', x: '70%', y: '20%', delay: 0.2, gradient: 'from-cyan-500/30 to-blue-600/30', hoverGradient: 'from-cyan-500/50 to-blue-600/50' },
+  { label: 'AI Product Design', x: '20%', y: '65%', delay: 0.4, gradient: 'from-emerald-500/30 to-teal-600/30', hoverGradient: 'from-emerald-500/50 to-teal-600/50' },
+  { label: 'Human-AI UX', x: '65%', y: '70%', delay: 0.6, gradient: 'from-rose-500/30 to-pink-600/30', hoverGradient: 'from-rose-500/50 to-pink-600/50' },
+  { label: 'User Research', x: '8%', y: '50%', delay: 0.8, gradient: 'from-amber-500/30 to-orange-600/30', hoverGradient: 'from-amber-500/50 to-orange-600/50' },
+  { label: 'Design + Code', x: '82%', y: '50%', delay: 1, gradient: 'from-indigo-500/30 to-violet-600/30', hoverGradient: 'from-indigo-500/50 to-violet-600/50' },
+];
 
 // Projects data
 const projects = [
@@ -47,25 +58,26 @@ const projects = [
   {
     id: 101,
     type: 'case-study',
-    title: 'Durolt — Smart Locker & Kiosk UX',
-    tagline: 'UX consulting for a B2B kiosk/locker product deployed across hostel chains and travel stations',
+    title: 'Durolt — Design System Redesign',
+    tagline: 'A new design language across Durolt’s app, kiosk, web app and PWA, deployed for a B2B hardware product live across hostel chains and travel stations',
     year: '2026',
     role: 'UX Consultant',
-    tags: ['Enterprise UX', 'B2B', '0-to-1'],
+    tags: ['Design Systems', 'Enterprise UX', 'B2B', '0-to-1'],
     color: 'from-sky-500/20 to-emerald-500/20',
-    problem: 'Lockers across a live, nationwide kiosk network were getting stuck marked "unavailable" after use, because the release step in the flow was unclear — directly costing the business rental revenue.',
+    problem: 'As the sole design consultant across a 5-month engagement, I was brought in to redesign Durolt’s product experience end-to-end — the app, the physical kiosk, the web app, and the PWA — under one consistent, modern design language, replacing a fragmented, inconsistent look across surfaces. Within that, one concrete problem stood out on the live kiosk network: lockers were getting stuck marked "unavailable" after use because the release step in the flow was unclear, directly costing the business rental revenue.',
     insights: [
+      'A multi-surface B2B product (app, kiosk, web, PWA) needs one design language, or every surface ends up solving the same problems differently',
       'Users weren’t failing to release lockers out of carelessness — the flow gave them no clear signal that release was even a required step',
-      'A B2B hardware product’s UX problems show up as business metrics, not just usability complaints',
-      'As the sole design consultant, decisions had to be defended directly to founders with reasoning, not just visuals'
+      'As the sole design consultant, every system-level and interaction decision had to be defended directly to founders with reasoning, not just visuals'
     ],
-    solution: 'Redesigned the release flow end-to-end to make it unambiguous, as part of an ongoing engagement designing multiple 0-to-1 products for the client over a 5-month tenure.',
+    solution: 'Defined and shipped a new design system and visual language used consistently across all four surfaces — app, kiosk, web app, and PWA — replacing the old look with a unified one built for both a touchscreen kiosk and standard web/mobile contexts. Within that system, redesigned the locker release flow end-to-end to make it unambiguous, as one of several 0-to-1 products shipped for the client over the engagement.',
     designDecisions: [
-      'Worked directly with founders and stakeholders on product and interaction decisions, with no other designer on the account',
-      'Made the release step the center of the flow rather than an easy-to-miss secondary action',
+      'Built one design system — components, patterns, and visual language — meant to hold up on a touchscreen kiosk as well as on web and mobile',
+      'Worked directly with founders and stakeholders on both system-level and flow-level decisions, with no other designer on the account',
+      'Made the locker release step the center of its flow rather than an easy-to-miss secondary action',
       'Designed for a live, physical deployment where a UX mistake has an immediate real-world cost, not just a bad session metric'
     ],
-    impact: 'Fixed a revenue-leaking flow across a deployment live in 50+ cities.',
+    impact: 'Shipped a unified design language across Durolt’s app, kiosk, web app, and PWA, replacing a fragmented, surface-by-surface look. On the kiosk specifically, fixed a revenue-leaking locker release flow across a deployment live in 50+ cities.',
   },
   {
     id: 1,
@@ -223,9 +235,9 @@ function DribbbleCard({ shot }) {
       className="group shrink-0 w-[320px] md:w-[420px] lg:w-[460px]"
     >
       <motion.div
-        whileHover={{ y: -4 }}
+        whileHover={{ y: -6, scale: 1.02 }}
         transition={{ duration: 0.25 }}
-        className="rounded-md overflow-hidden border border-border bg-card"
+        className="rounded-3xl overflow-hidden border border-border/50 bg-card"
       >
         <div className="aspect-[16/9] overflow-hidden bg-secondary/20 relative">
           {!mediaError ? (
@@ -274,6 +286,82 @@ function DribbbleCard({ shot }) {
   );
 }
 
+// Floating Skill Chip Component
+function FloatingChip({ label, x, y, delay, gradient }) {
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [isClicked, setIsClicked] = useState(false);
+
+  useEffect(() => {
+    let animationId;
+    const animate = () => {
+      const time = Date.now() / 2500;
+      setOffset({
+        x: Math.sin(time + delay * 4) * 6,
+        y: Math.cos(time + delay * 4) * 4
+      });
+      animationId = requestAnimationFrame(animate);
+    };
+
+    animationId = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(animationId);
+  }, [delay]);
+
+  const handleClick = () => {
+    setIsClicked(true);
+    setTimeout(() => setIsClicked(false), 600);
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.8 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.6, delay: delay + 0.5 }}
+      className="absolute hidden md:block z-20"
+      style={{
+        left: x,
+        top: y,
+        transform: `translate(${offset.x}px, ${offset.y}px)`
+      }}
+    >
+      <motion.div
+        onClick={handleClick}
+        className={`relative px-5 py-2.5 rounded-full backdrop-blur-md border border-white/10 text-sm font-medium text-white/90 shadow-xl cursor-pointer overflow-hidden bg-gradient-to-r ${gradient}`}
+        whileHover={{
+          scale: 1.05,
+          boxShadow: '0 0 20px rgba(255,255,255,0.08)'
+        }}
+        whileTap={{ scale: 0.95 }}
+        animate={isClicked ? {
+          scale: [1, 1.2, 1],
+          rotate: [0, -5, 5, 0],
+        } : {}}
+        transition={{ duration: 0.3 }}
+      >
+        <motion.div
+          className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full"
+          whileHover={{ translateX: '200%' }}
+          transition={{ duration: 0.6 }}
+        />
+
+        <AnimatePresence>
+          {isClicked && (
+            <motion.div
+              initial={{ scale: 0, opacity: 0.5 }}
+              animate={{ scale: 4, opacity: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.6 }}
+              className="absolute inset-0 bg-white/30 rounded-full"
+              style={{ transformOrigin: 'center' }}
+            />
+          )}
+        </AnimatePresence>
+
+        <span className="relative z-10">{label}</span>
+      </motion.div>
+    </motion.div>
+  );
+}
+
 // Reusable image section for project modal
 function ProjectImageSection({ title, image }) {
   if (!image?.src) return null;
@@ -308,16 +396,24 @@ function VisualExplorationsSection() {
   const duplicatedShots = [...dribbbleShots, ...dribbbleShots];
 
   return (
-    <section className="py-20 md:py-28 overflow-hidden">
-      <div className="max-w-6xl px-6 md:px-10 mb-10">
-        <motion.h2
-          initial={{ opacity: 0, y: 14 }}
+    <section className="py-32 overflow-hidden">
+      <div className="max-w-6xl mx-auto px-6 mb-10">
+        <motion.span
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="font-display text-3xl md:text-4xl text-foreground"
+          className="text-sm font-mono text-muted-foreground mb-6 block"
         >
-          More explorations, from Dribbble
+          02 — Visual Explorations
+        </motion.span>
+
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-3xl md:text-4xl font-semibold"
+        >
+          A stream of interface explorations from Dribbble
         </motion.h2>
       </div>
 
@@ -390,7 +486,7 @@ function ProjectModal({ project, isOpen, onClose }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 50, scale: 0.95 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-4 md:inset-10 lg:inset-20 bg-card border border-border rounded-lg z-50 overflow-hidden"
+            className="fixed inset-4 md:inset-10 lg:inset-20 bg-card border border-border rounded-3xl z-50 overflow-hidden"
           >
             <div className="h-full overflow-y-auto">
               <div className={`h-40 md:h-56 bg-gradient-to-br ${project.color} relative`}>
@@ -537,7 +633,7 @@ function CaseStudyModal({ project, isOpen, onClose }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 50, scale: 0.95 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-4 md:inset-10 lg:inset-20 bg-card border border-border rounded-lg z-50 overflow-hidden"
+            className="fixed inset-4 md:inset-10 lg:inset-20 bg-card border border-border rounded-3xl z-50 overflow-hidden"
           >
             <div className="h-full overflow-y-auto p-6 md:p-10 lg:p-16 space-y-16">
               <div>
@@ -560,71 +656,90 @@ function CaseStudyModal({ project, isOpen, onClose }) {
                 </div>
               </div>
 
-              <section>
-                <h3 className="text-sm text-muted-foreground mb-2">01 — Problem</h3>
-                <p className="text-lg">{project.problem}</p>
-              </section>
+              {(() => {
+                // Only count steps that actually have content, so a project with no
+                // research data (or no UI screens) doesn't leave a numbered gap or an
+                // empty-looking section.
+                const hasResearch = project.research?.market || project.research?.user;
+                const hasScreens = Boolean(project.caseImage);
+                let step = 0;
+                const n = () => String(++step).padStart(2, '0');
+                return (
+                  <>
+                    <section>
+                      <h3 className="text-sm text-muted-foreground mb-2">{n()} — Problem</h3>
+                      <p className="text-lg">{project.problem}</p>
+                    </section>
 
-              <section>
-                <h3 className="text-sm text-muted-foreground mb-4">02 — Research</h3>
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="p-4 border rounded-xl">
-                    <p className="text-xs mb-2">Market</p>
-                    <p className="text-sm">{project.research?.market}</p>
-                  </div>
-                  <div className="p-4 border rounded-xl">
-                    <p className="text-xs mb-2">User</p>
-                    <p className="text-sm">{project.research?.user}</p>
-                  </div>
-                </div>
-              </section>
+                    {hasResearch && (
+                      <section>
+                        <h3 className="text-sm text-muted-foreground mb-4">{n()} — Research</h3>
+                        <div className="grid md:grid-cols-2 gap-6">
+                          {project.research?.market && (
+                            <div className="p-4 border rounded-xl">
+                              <p className="text-xs mb-2">Market</p>
+                              <p className="text-sm">{project.research.market}</p>
+                            </div>
+                          )}
+                          {project.research?.user && (
+                            <div className="p-4 border rounded-xl">
+                              <p className="text-xs mb-2">User</p>
+                              <p className="text-sm">{project.research.user}</p>
+                            </div>
+                          )}
+                        </div>
+                      </section>
+                    )}
 
-              <section>
-                <h3 className="text-sm text-muted-foreground mb-2">03 — Insights</h3>
-                <ul className="list-disc pl-5 space-y-2">
-                  {project.insights?.map((i, idx) => (
-                    <li key={idx}>{i}</li>
-                  ))}
-                </ul>
-              </section>
+                    <section>
+                      <h3 className="text-sm text-muted-foreground mb-2">{n()} — Insights</h3>
+                      <ul className="list-disc pl-5 space-y-2">
+                        {project.insights?.map((i, idx) => (
+                          <li key={idx}>{i}</li>
+                        ))}
+                      </ul>
+                    </section>
 
-              <section>
-                <h3 className="text-sm text-muted-foreground mb-2">04 — Solution</h3>
-                <p>{project.solution}</p>
-              </section>
+                    <section>
+                      <h3 className="text-sm text-muted-foreground mb-2">{n()} — Solution</h3>
+                      <p>{project.solution}</p>
+                    </section>
 
-              <section>
-                <h3 className="text-sm text-muted-foreground mb-2">05 — Design Decisions</h3>
-                <ul className="list-disc pl-5 space-y-2">
-                  {project.designDecisions?.map((d, i) => (
-                    <li key={i}>{d}</li>
-                  ))}
-                </ul>
-              </section>
+                    <section>
+                      <h3 className="text-sm text-muted-foreground mb-2">{n()} — Design Decisions</h3>
+                      <ul className="list-disc pl-5 space-y-2">
+                        {project.designDecisions?.map((d, i) => (
+                          <li key={i}>{d}</li>
+                        ))}
+                      </ul>
+                    </section>
 
-              <section>
-                <h3 className="text-sm text-muted-foreground mb-4">06 — UI Screens</h3>
-                <p className="text-muted-foreground mb-4">
-                  Designed for quick scanning and minimal interaction time in field conditions.
-                </p>
-                {project.caseImage && (
-                  <div className="rounded-2xl overflow-hidden border border-border/50">
-                    <img
-                      src={project.caseImage}
-                      alt={`${project.title} screens`}
-                      className="w-full h-auto object-cover"
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                      }}
-                    />
-                  </div>
-                )}
-              </section>
+                    {hasScreens && (
+                      <section>
+                        <h3 className="text-sm text-muted-foreground mb-4">{n()} — UI Screens</h3>
+                        <p className="text-muted-foreground mb-4">
+                          Designed for quick scanning and minimal interaction time in field conditions.
+                        </p>
+                        <div className="rounded-2xl overflow-hidden border border-border/50">
+                          <img
+                            src={project.caseImage}
+                            alt={`${project.title} screens`}
+                            className="w-full h-auto object-cover"
+                            onError={(e) => {
+                              e.currentTarget.style.display = 'none';
+                            }}
+                          />
+                        </div>
+                      </section>
+                    )}
 
-              <section>
-                <h3 className="text-sm text-muted-foreground mb-2">07 — Impact</h3>
-                <p className="text-lg">{project.impact}</p>
-              </section>
+                    <section>
+                      <h3 className="text-sm text-muted-foreground mb-2">{n()} — Impact</h3>
+                      <p className="text-lg">{project.impact}</p>
+                    </section>
+                  </>
+                );
+              })()}
             </div>
           </motion.div>
         </>
@@ -633,7 +748,7 @@ function CaseStudyModal({ project, isOpen, onClose }) {
   );
 }
 
-// Stacking Project Card Component
+// Flat list row for the Work section — one row per project, no stacked cards
 function ProjectListRow({ project, index }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -645,14 +760,14 @@ function ProjectListRow({ project, index }) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.2) }}
-        className="group flex w-full flex-col gap-1 border-b border-border py-7 text-left first:border-t sm:flex-row sm:items-baseline sm:gap-6"
+        className="group flex w-full flex-col gap-1 border-b border-border/50 py-7 text-left first:border-t sm:flex-row sm:items-baseline sm:gap-6"
       >
-        <span className="font-display text-base text-muted-foreground sm:w-16 sm:shrink-0">
+        <span className="text-base text-muted-foreground font-mono sm:w-16 sm:shrink-0">
           {project.year}
         </span>
 
         <span className="flex-1">
-          <span className="font-display text-2xl text-foreground transition-colors group-hover:text-accent sm:text-3xl">
+          <span className="text-2xl font-bold text-foreground transition-colors group-hover:text-primary sm:text-3xl">
             {project.title}
           </span>
           <span className="mt-1 block max-w-xl text-base text-muted-foreground">
@@ -663,6 +778,13 @@ function ProjectListRow({ project, index }) {
         <span className="hidden shrink-0 text-sm text-muted-foreground sm:block">
           {project.tags?.[0]}
         </span>
+
+        <motion.span
+          className="hidden shrink-0 rounded-full bg-secondary p-2 sm:block"
+          whileHover={{ rotate: 45 }}
+        >
+          <ArrowUpRight className="w-4 h-4 text-foreground" />
+        </motion.span>
       </motion.button>
 
       {project.type === 'case-study' ? (
@@ -699,29 +821,30 @@ function Navigation() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, delay: 0.2 }}
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          scrolled ? 'bg-background/90 backdrop-blur-md border-b border-border' : ''
+          scrolled ? 'bg-background/80 backdrop-blur-xl border-b border-border/50' : ''
         }`}
       >
-        <div className="px-6 md:px-10 py-5 flex justify-between items-center">
-          <a href="#" className="font-display text-lg text-foreground">
-            Diya Karmakar
+        <div className="max-w-6xl mx-auto px-6 py-5 flex justify-between items-center">
+          <a href="#" className="text-lg font-semibold text-foreground">
+            DK.
           </a>
 
-          <div className="hidden md:flex items-center gap-8">
-            <a href="#work" className="text-sm text-muted-foreground hover:text-foreground">
-              Work
-            </a>
+          <div className="hidden md:flex items-center gap-6">
             <a href="#about" className="text-sm text-muted-foreground hover:text-foreground">
               About
+            </a>
+            <a href="#work" className="text-sm text-muted-foreground hover:text-foreground">
+              Work
             </a>
             <a href="#contact" className="text-sm text-muted-foreground hover:text-foreground">
               Contact
             </a>
+
             <a
               href="https://calendly.com/diyakarmakar-uiux/introductory-call"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-foreground border-b border-foreground/30 pb-0.5 hover:border-foreground transition-colors"
+              className="ml-2 px-4 py-2 rounded-full bg-foreground text-background text-sm font-medium hover:bg-foreground/90"
             >
               Schedule a call
             </a>
@@ -729,7 +852,7 @@ function Navigation() {
 
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden p-2 text-foreground"
+            className="md:hidden p-2 rounded-lg bg-secondary border border-border/50"
           >
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -792,50 +915,108 @@ function Navigation() {
 
 // Hero Section with Floating Chips
 function HeroSection() {
+  const { scrollY } = useScroll();
+  const y = useTransform(scrollY, [0, 500], [0, 150]);
+  const opacity = useTransform(scrollY, [0, 300], [1, 0]);
+
   return (
-    <section className="px-6 md:px-10 pt-40 pb-28 md:pt-52 md:pb-36">
-      <div className="max-w-3xl">
-        <motion.h1
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="font-display text-[2.75rem] leading-[1.08] tracking-tight text-foreground sm:text-6xl md:text-7xl"
+    <section className="min-h-screen flex flex-col justify-center items-center relative px-6 overflow-hidden">
+      {skills.map((skill, index) => (
+        <FloatingChip key={index} {...skill} />
+      ))}
+
+      <motion.div
+        style={{ y, opacity }}
+        className="max-w-4xl mx-auto text-center relative z-10"
+      >
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+          className="mb-6"
         >
-          A product designer
+          <span className="inline-block px-4 py-2 rounded-full text-sm font-medium bg-secondary border border-border/50 text-muted-foreground">
+            UX Designer • Bangalore
+          </span>
+        </motion.div>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.5 }}
+          className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-8 leading-[1.1]"
+        >
+          <span className="text-gradient">I design & ship</span>
           <br />
-          who also builds the
-          <br />
-          AI underneath it.
+          <span className="text-foreground">high-impact digital products</span>
         </motion.h1>
 
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.25 }}
-          className="mt-10 max-w-xl space-y-4 text-lg leading-relaxed text-muted-foreground"
+          transition={{ duration: 0.8, delay: 0.7 }}
+          className="mt-6 text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
         >
-          <p>
-            Built an AI networking agent end-to-end in 7 days, at Google&apos;s AI Build Cup. Fixed a UX bug on a live kiosk deployment that was quietly costing a client real revenue.
-          </p>
-          <p>
-            I design things, and I understand the systems underneath them well enough to know whether they&apos;ll actually hold up.
-          </p>
+          I help startups turn ideas into scalable products, combining UX, AI workflows, and rapid execution.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.1 }}
+          className="mt-4 text-sm text-muted-foreground"
+        >
+          4+ years experience • 10+ products shipped
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="mt-10"
+          transition={{ duration: 0.8, delay: 0.9 }}
+          className="flex flex-wrap justify-center gap-2 mt-8 md:hidden"
+        >
+          {skills.map((skill, i) => (
+            <motion.span
+              key={i}
+              className={`px-4 py-2 rounded-full backdrop-blur-md border border-white/10 text-xs font-medium text-white/90 bg-gradient-to-r ${skill.gradient}`}
+              whileTap={{ scale: 0.95 }}
+            >
+              {skill.label}
+            </motion.span>
+          ))}
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 1 }}
+          className="mt-12"
         >
           <a
             href="#work"
-            className="inline-flex items-center gap-2 text-base font-medium text-foreground border-b border-foreground/30 pb-0.5 hover:border-foreground transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-foreground text-background font-medium hover:bg-foreground/90 transition-colors"
           >
-            See the work
+            View My Work
+            <ArrowUpRight className="w-4 h-4" />
           </a>
         </motion.div>
-      </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5 }}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2"
+      >
+        <motion.div
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <ChevronDown className="w-6 h-6 text-muted-foreground" />
+        </motion.div>
+      </motion.div>
+
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-gradient-to-r from-white/[0.02] to-transparent blur-3xl pointer-events-none" />
     </section>
   );
 }
@@ -843,22 +1024,29 @@ function HeroSection() {
 // About Section
 function AboutSection() {
   return (
-    <section id="about" className="px-6 py-20 md:px-10 md:py-28">
+    <section id="about" className="py-32 px-6">
       <motion.div
         initial="initial"
         whileInView="animate"
         viewport={{ once: true, margin: '-100px' }}
         variants={staggerContainer}
-        className="max-w-3xl"
+        className="max-w-4xl mx-auto"
       >
+        <motion.span
+          variants={fadeInUp}
+          className="text-sm font-mono text-muted-foreground mb-6 block"
+        >
+          03 — About
+        </motion.span>
+
         <motion.h2
           variants={fadeInUp}
-          className="font-display text-3xl text-foreground md:text-4xl"
+          className="text-3xl md:text-4xl font-semibold mb-8 leading-relaxed"
         >
-          About
+          I&apos;m Diya Karmakar, a data-driven UX designer passionate about creating products that feel natural and empowering.
         </motion.h2>
 
-        <motion.div variants={fadeInUp} className="mt-8 space-y-5 text-lg leading-relaxed text-muted-foreground">
+        <motion.div variants={fadeInUp} className="space-y-6 text-lg text-muted-foreground leading-relaxed">
           <p>
             My path into design didn&apos;t start in a design team — it started in engineering. I build AI/LLM-orchestration systems by day, which means I design products the same way I build them: grounded in how the system actually works, not just how it looks.
           </p>
@@ -872,19 +1060,23 @@ function AboutSection() {
 
         <motion.div
           variants={fadeInUp}
-          className="mt-10 flex flex-wrap gap-x-5 gap-y-2"
+          className="mt-12 flex flex-wrap gap-3"
         >
           {[
-            'Product design',
-            'UX strategy',
-            'AI product design',
-            'Human-AI interaction',
-            'Design systems',
-            'Prototyping',
-            'Frontend development',
-            'User research',
+            'AI-Driven Product Design',
+            'UX Strategy',
+            'Behavioral UX',
+            'Product Thinking',
+            'Design Systems',
+            'Advanced Prototyping',
+            'Frontend Development',
+            'Human-AI Interaction',
+            'Prompt Design',
+            'No-Code / Low-Code (Framer, Webflow)',
+            'Mobile UX',
+            'Web Design'
           ].map((skill, i) => (
-            <span key={i} className="text-sm text-muted-foreground">
+            <span key={i} className="px-4 py-2 rounded-lg bg-secondary border border-border/50 text-sm font-medium text-foreground">
               {skill}
             </span>
           ))}
@@ -897,21 +1089,33 @@ function AboutSection() {
 // Work Section
 function WorkSection() {
   return (
-    <section id="work" className="px-6 py-20 md:px-10 md:py-28">
-      <div className="max-w-3xl">
-        <motion.h2
-          initial={{ opacity: 0, y: 14 }}
+    <section id="work" className="py-32 px-6">
+      <div className="max-w-4xl mx-auto">
+        <motion.span
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="font-display text-3xl text-foreground md:text-4xl"
+          className="text-sm font-mono text-muted-foreground mb-6 block"
         >
-          Selected work
+          01 — Selected Work
+        </motion.span>
+
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-3xl md:text-4xl font-semibold mb-16"
+        >
+          Featured Projects
         </motion.h2>
 
-        <div className="mt-10">
+        <div className="relative">
           {projects.map((project, index) => (
-            <ProjectListRow key={project.id} project={project} index={index} />
+            <ProjectListRow
+              key={project.id}
+              project={project}
+              index={index}
+            />
           ))}
         </div>
       </div>
@@ -922,56 +1126,65 @@ function WorkSection() {
 // Contact Section
 function ContactSection() {
   return (
-    <section id="contact" className="px-6 py-20 md:px-10 md:py-28">
+    <section id="contact" className="py-32 px-6">
       <motion.div
         initial="initial"
         whileInView="animate"
         viewport={{ once: true, margin: '-100px' }}
         variants={staggerContainer}
-        className="max-w-3xl"
+        className="max-w-4xl mx-auto text-center"
       >
+        <motion.span
+          variants={fadeInUp}
+          className="text-sm font-mono text-muted-foreground mb-6 block"
+        >
+          04 — Contact
+        </motion.span>
+
         <motion.h2
           variants={fadeInUp}
-          className="font-display text-3xl text-foreground md:text-4xl"
+          className="text-4xl md:text-5xl lg:text-6xl font-bold mb-8"
         >
-          Let&apos;s talk
+          Let’s build something impactful
         </motion.h2>
 
         <motion.p
           variants={fadeInUp}
-          className="mt-5 max-w-lg text-lg leading-relaxed text-muted-foreground"
+          className="text-xl text-muted-foreground mb-12 max-w-xl mx-auto"
         >
-          Have a role, project, or product in mind? I&apos;d like to hear about it.
+          Have an idea or product in mind? Let’s turn it into something real.
         </motion.p>
 
-        <motion.div variants={fadeInUp} className="mt-8">
+        <motion.div variants={fadeInUp} className="mb-16">
           <a
             href="mailto:diyakarmakar.uiux@gmail.com"
-            className="text-xl font-medium text-foreground border-b border-foreground/30 pb-0.5 hover:border-foreground transition-colors md:text-2xl"
+            className="inline-flex items-center gap-3 text-2xl md:text-3xl font-medium text-foreground hover:text-muted-foreground transition-colors group"
           >
             diyakarmakar.uiux@gmail.com
+            <ArrowUpRight className="w-6 h-6 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
           </a>
         </motion.div>
 
         <motion.div
           variants={fadeInUp}
-          className="mt-10 flex flex-wrap gap-x-6 gap-y-2"
+          className="flex justify-center gap-6"
         >
           {[
-            { href: 'https://www.linkedin.com/in/diya-karmakar/', label: 'LinkedIn' },
-            { href: 'https://dribbble.com/Diya_Karmakar', label: 'Dribbble' },
-            { href: 'https://github.com/diyakarmakar779', label: 'GitHub' },
-            { href: 'https://x.com/diya_karmakar_', label: 'Twitter' },
-            { href: 'https://www.instagram.com/_diyakarmakar_/', label: 'Instagram' }
-          ].map(({ href, label }) => (
+            { icon: Linkedin, href: 'https://www.linkedin.com/in/diya-karmakar/', label: 'LinkedIn' },
+            { icon: Dribbble, href: 'https://dribbble.com/Diya_Karmakar', label: 'Dribbble' },
+            { icon: Github, href: 'https://github.com/diyakarmakar779', label: 'GitHub' },
+            { icon: Twitter, href: 'https://x.com/diya_karmakar_', label: 'Twitter' },
+            { icon: Instagram, href: 'https://www.instagram.com/_diyakarmakar_/', label: 'Instagram' }
+          ].map(({ icon: Icon, href, label }) => (
             <a
               key={label}
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              className="p-4 rounded-xl bg-secondary border border-border/50 text-muted-foreground hover:text-foreground hover:border-border transition-all hover:scale-105"
+              aria-label={label}
             >
-              {label}
+              <Icon className="w-5 h-5" />
             </a>
           ))}
         </motion.div>
@@ -983,12 +1196,16 @@ function ContactSection() {
 // Footer
 function Footer() {
   return (
-    <footer className="px-6 py-8 md:px-10 border-t border-border">
-      <div className="max-w-6xl flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+    <footer className="py-8 px-6 border-t border-border/50">
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
         <p className="text-sm text-muted-foreground">
-          © 2026 Diya Karmakar
+          © 2026 Diya Karmakar. Designed with intention.
         </p>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-muted-foreground flex items-center gap-2 hover:text-foreground transition-colors">
+          <span className="relative flex h-2.5 w-2.5">
+            <span className="animate-[ping_2s_infinite] absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.6)]"></span>
+          </span>
           Open to new opportunities
         </p>
       </div>
@@ -1000,10 +1217,11 @@ function Footer() {
 export default function App() {
   return (
     <main className="relative">
+      <CustomCursor />
       <Navigation />
       <HeroSection />
       <WorkSection />
-      <VisualExplorationsSection />
+    <VisualExplorationsSection />
       <AboutSection />
       <ContactSection />
       <Footer />

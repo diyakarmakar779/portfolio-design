@@ -1,18 +1,4 @@
 import './globals.css';
-import { Fraunces, Archivo } from 'next/font/google';
-
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  variable: '--font-display',
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
-});
-
-const archivo = Archivo({
-  subsets: ['latin'],
-  variable: '--font-body',
-  weight: ['400', '500', '600'],
-});
 
 export const metadata = {
   title: 'Diya Karmakar | Product Designer',
@@ -24,7 +10,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${archivo.variable}`}>
+    <html lang="en" className="dark">
       <body className="bg-background text-foreground">
         {children}
       </body>
