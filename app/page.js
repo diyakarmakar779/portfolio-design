@@ -33,6 +33,52 @@ const skills = [
 // Projects data
 const projects = [
   {
+    id: 100,
+    type: 'case-study',
+    title: 'Klick — AI Networking Agent',
+    tagline: 'A 0-to-1 AI product built in 7 days at Google’s AI Build Cup hackathon',
+    year: '2026',
+    role: 'Product Designer & Co-builder',
+    tags: ['AI Product Design', '0-to-1', 'Human-AI UX'],
+    color: 'from-fuchsia-500/20 to-indigo-500/20',
+    problem: 'At networking-heavy events, attendees struggle to figure out who to meet, why it matters, and how to follow up — the context of every good conversation gets lost the moment the event ends.',
+    insights: [
+      'People don’t need more contacts — they need to remember why a contact mattered',
+      'A voice note right after a conversation captures far more than a business card ever could',
+      'For an AI tool to be trusted at an event, people need to see what it’s doing with their data, not just what it outputs'
+    ],
+    solution: 'Klick turns a quick voice note into memory, helps attendees figure out who to meet and why, drafts follow-ups automatically, and offers an in-event AI chat for live recall — all built end-to-end on Google Cloud in 7 days by a 2-person team.',
+    designDecisions: [
+      'Designed a privacy-first architecture — rules as code, one API gateway, least-data retention — so the product could be trusted with real conversations',
+      'Designed how AI output is checked and validated before it reaches the user, with a fallback ranking so a bad suggestion never looks authoritative',
+      'Prioritized a 7-day build timeline: scoped the UX to what could ship, tested, and still feel considered'
+    ],
+    impact: 'Shipped with 50/50 privacy tests passing and 100/100 Lighthouse accessibility, at $0–$13/month to run as a prototype.',
+  },
+  {
+    id: 101,
+    type: 'case-study',
+    title: 'Durolt — Smart Locker & Kiosk UX',
+    tagline: 'UX consulting for a B2B kiosk/locker product deployed across hostel chains and travel stations',
+    year: '2026',
+    role: 'UX Consultant',
+    tags: ['Enterprise UX', 'B2B', '0-to-1'],
+    color: 'from-sky-500/20 to-emerald-500/20',
+    problem: 'Lockers across a live, nationwide kiosk network were getting stuck marked "unavailable" after use, because the release step in the flow was unclear — directly costing the business rental revenue.',
+    insights: [
+      'Users weren’t failing to release lockers out of carelessness — the flow gave them no clear signal that release was even a required step',
+      'A B2B hardware product’s UX problems show up as business metrics, not just usability complaints',
+      'As the sole design consultant, decisions had to be defended directly to founders with reasoning, not just visuals'
+    ],
+    solution: 'Redesigned the release flow end-to-end to make it unambiguous, as part of an ongoing engagement designing multiple 0-to-1 products for the client over a 5-month tenure.',
+    designDecisions: [
+      'Worked directly with founders and stakeholders on product and interaction decisions, with no other designer on the account',
+      'Made the release step the center of the flow rather than an easy-to-miss secondary action',
+      'Designed for a live, physical deployment where a UX mistake has an immediate real-world cost, not just a bad session metric'
+    ],
+    impact: 'Fixed a revenue-leaking flow across a deployment live in 50+ cities.',
+  },
+  {
     id: 1,
     title: 'Habitual — Personalized Commerce',
     description: 'Designed a personalized shopping experience to reduce drop-offs and improve product discovery',
@@ -1046,10 +1092,10 @@ function AboutSection() {
 
         <motion.div variants={fadeInUp} className="space-y-6 text-lg text-muted-foreground leading-relaxed">
           <p>
-            With over 4+ years of experience spanning fintech, healthcare, and consumer products, I&apos;ve learned that the best design is often invisible, it removes friction and helps people accomplish their goals effortlessly.
+            My path into design didn&apos;t start in a design team — it started in engineering. I build AI/LLM-orchestration systems by day, which means I design products the same way I build them: grounded in how the system actually works, not just how it looks.
           </p>
           <p>
-            I believe in research-driven design, collaborative processes, and the power of iteration. Every project starts with understanding the people we&apos;re designing for and ends with measurable impact.
+            That shows up in the work — a 0-to-1 AI agent built end-to-end in 7 days, a live B2B kiosk product where a UX fix translated directly into recovered revenue, and hackathon wins judged on working systems, not mockups. I care about research-driven design and iteration, but I also care about whether a thing actually ships and holds up in the real world.
           </p>
           <p className="text-foreground/80">
             When I&apos;m not designing, I&apos;m traveling and exploring new perspectives. There&apos;s something about experiencing different cultures and ways of life that continually refreshes my approach to design.
